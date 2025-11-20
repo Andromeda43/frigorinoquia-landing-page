@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.84.0",
     "@tailwindcss/vite": "^4.1.6",
     "@types/d3-geo": "^3.1.0",
     "@types/topojson-client": "^3.1.5",
@@ -27,8 +28,8 @@
     "@types/mapbox-gl": "^3.4.1",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "tailwindcss": "^4.1.6"
   }
 }

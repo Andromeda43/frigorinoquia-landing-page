@@ -1,0 +1,296 @@
+---
+// src/pages/admin/dashboard.astro
+import SimpleLayout from '../../layouts/SimpleLayout.astro';
+
+// El usuario está disponible en locals gracias al middleware
+const user = Astro.locals.user;
+const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Usuario';
+---
+
+<SimpleLayout 
+  title="Dashboard Administrativo | Frigorinoquia" 
+  description="Panel de control para gestión de reportes"
+>
+  <div style="min-height: 100vh; background-color: #F9FAFB;">
+    <!-- Header del Dashboard -->
+    <header style="background-color: white; border-bottom: 1px solid #E5E7EB; padding: 1rem 0;">
+      <div style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1 style="font-size: 1.5rem; font-weight: 700; color: #1F2937; font-family: 'Montserrat', sans-serif; margin: 0;">
+            Dashboard Frigorinoquia
+          </h1>
+          <p style="color: #6B7280; font-size: 0.875rem; margin: 0;">
+            Bienvenido, {userName}
+          </p>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <a 
+            href="/admin/reportes"
+            style="padding: 0.5rem 1rem; background-color: #1E3A8A; color: white; border-radius: 0.375rem; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 0.875rem; transition: background-color 0.2s;"
+          >
+            Ver Reportes
+          </a>
+          <form action="/api/auth/logout" method="POST">
+            <button 
+              type="submit"
+              style="padding: 0.5rem 1rem; background-color: transparent; color: #6B7280; border: 1px solid #D1D5DB; border-radius: 0.375rem; font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 0.875rem; cursor: pointer; transition: all 0.2s;"
+            >
+              Cerrar Sesión
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main style="max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem;">
+      
+      <!-- Mensaje de bienvenida -->
+      <div style="background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); border-radius: 1rem; padding: 2rem; margin-bottom: 2rem; color: white;">
+        <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 0.5rem; font-family: 'Montserrat', sans-serif;">
+          Bienvenido al Sistema de Reportes
+        </h2>
+        <p style="font-size: 1.125rem; opacity: 0.9;">
+          Aquí podrás consultar y generar reportes de beneficio animal
+        </p>
+      </div>
+
+      <!-- Estadísticas (se cargarán dinámicamente) -->
+      <div id="stats-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <!-- Tarjetas de estadísticas -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background-color: #EFF6FF;">
+            <svg style="width: 24px; height: 24px; color: #1E3A8A;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="stat-label">Total Animales (Este Mes)</p>
+            <p class="stat-value" id="total-animales">Cargando...</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background-color: #F0FDF4;">
+            <svg style="width: 24px; height: 24px; color: #15803D;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+            </svg>
+          </div>
+          <div>
+            <p class="stat-label">Peso Total (kg)</p>
+            <p class="stat-value" id="total-peso">Cargando...</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background-color: #FEF3C7;">
+            <svg style="width: 24px; height: 24px; color: #92400E;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="stat-label">Clientes Únicos</p>
+            <p class="stat-value" id="total-clientes">Cargando...</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background-color: #FEE2E2;">
+            <svg style="width: 24px; height: 24px; color: #991B1B;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="stat-label">Último Beneficio</p>
+            <p class="stat-value" id="ultimo-beneficio">Cargando...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas -->
+      <div style="background-color: white; border-radius: 1rem; padding: 2rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);">
+        <h3 style="font-size: 1.5rem; font-weight: 700; color: #1F2937; margin-bottom: 1.5rem; font-family: 'Montserrat', sans-serif;">
+          Acciones Rápidas
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+          <a href="/admin/reportes" class="action-card">
+            <svg style="width: 32px; height: 32px; color: #1E3A8A; margin-bottom: 1rem;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <h4>Generar Reporte</h4>
+            <p>Crea un nuevo reporte de beneficio con filtros personalizados</p>
+          </a>
+
+          <a href="/admin/reportes?periodo=hoy" class="action-card">
+            <svg style="width: 32px; height: 32px; color: #1E3A8A; margin-bottom: 1rem;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h4>Beneficios de Hoy</h4>
+            <p>Ver todos los beneficios realizados el día de hoy</p>
+          </a>
+
+          <a href="/admin/reportes?periodo=mes" class="action-card">
+            <svg style="width: 32px; height: 32px; color: #1E3A8A; margin-bottom: 1rem;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <h4>Reporte Mensual</h4>
+            <p>Estadísticas y resumen del mes actual</p>
+          </a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</SimpleLayout>
+
+<style>
+  .stat-card {
+    background-color: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .stat-icon {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin: 0 0 0.25rem 0;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .stat-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .action-card {
+    background-color: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .action-card:hover {
+    border-color: #1E3A8A;
+    background-color: #EFF6FF;
+    transform: translateY(-2px);
+  }
+
+  .action-card h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1F2937;
+    margin: 0 0 0.5rem 0;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .action-card p {
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    header > div {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    header > div > div:last-child {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>
+
+<script>
+  import { obtenerEstadisticas, obtenerReporteBasico } from '../../utils/supabase';
+
+  // Cargar estadísticas al montar la página
+  async function cargarEstadisticas() {
+    try {
+      // Obtener primer y último día del mes actual
+      const now = new Date();
+      const primerDia = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
+      const ultimoDia = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0];
+
+      // Obtener estadísticas
+      const { data: stats, error: statsError } = await obtenerEstadisticas(primerDia, ultimoDia);
+      
+      if (statsError) throw statsError;
+
+      // Actualizar UI
+      const totalAnimalesEl = document.getElementById('total-animales');
+      const totalPesoEl = document.getElementById('total-peso');
+      const totalClientesEl = document.getElementById('total-clientes');
+      
+      if (totalAnimalesEl && stats) {
+        totalAnimalesEl.textContent = stats.total_animales.toLocaleString('es-CO');
+      }
+      
+      if (totalPesoEl && stats) {
+        totalPesoEl.textContent = stats.total_peso.toLocaleString('es-CO', {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        });
+      }
+
+      if (totalClientesEl && stats) {
+        totalClientesEl.textContent = stats.clientes_unicos.toString();
+      }
+
+      // Obtener último beneficio
+      const { data: reportes, error: reportesError } = await obtenerReporteBasico({ 
+        fecha_inicio: primerDia, 
+        fecha_fin: ultimoDia 
+      });
+      
+      if (!reportesError && reportes && reportes.length > 0) {
+        const ultimoBeneficioEl = document.getElementById('ultimo-beneficio');
+        if (ultimoBeneficioEl) {
+          const ultimaFecha = new Date(reportes[0].fecha_beneficio);
+          ultimoBeneficioEl.textContent = ultimaFecha.toLocaleDateString('es-CO');
+        }
+      }
+
+    } catch (error) {
+      console.error('Error al cargar estadísticas:', error);
+      
+      // Mostrar error en UI
+      const errorElements = ['total-animales', 'total-peso', 'total-clientes', 'ultimo-beneficio'];
+      errorElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = 'Error';
+      });
+    }
+  }
+
+  // Ejecutar al cargar la página
+  document.addEventListener('DOMContentLoaded', cargarEstadisticas);
+</script>

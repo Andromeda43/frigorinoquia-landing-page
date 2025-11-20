@@ -687,12 +687,12 @@ const ImpactMap: React.FC = () => {
                     fontWeight: 'bold',
                     color: '#1E3A8A',
                     lineHeight: '1'
-                  }}>12.5k</span>
+                  }}>48h+</span>
                   <span style={{
                     color: '#374151',
                     fontSize: '0.875rem',
                     marginTop: '0.5rem'
-                  }}>Canales anuales</span>
+                  }}>Custodia de frío</span>
                 </div>
                 
                 <div className="span-2" style={{
