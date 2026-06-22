@@ -2,42 +2,64 @@
 // Navbar.astro - Componente de navegación con responsividad mejorada
 ---
 
-<header class="header">
+<!-- Skip Navigation Link for Accessibility -->
+<a href="#main-content" class="skip-to-main-link">Saltar al contenido principal</a>
+
+<header class="header" role="banner">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="/" class="logo" aria-label="Frigorinoquia - Inicio">
         <img src="/images/logo.svg" alt="Frigorinoquia" />
       </a>
       
-      <nav class="desktop-nav">
-        <a href="#inicio" class="nav-link">Inicio</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#impacto" class="nav-link">Impacto</a>
-        <a href="#normativa" class="nav-link">Normativa</a>
-        <a href="#contacto" class="nav-link cta">Contacto</a>
+      <nav class="desktop-nav" role="navigation" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link" aria-label="Ir a Inicio">Inicio</a>
+        <a href="#nosotros" class="nav-link" aria-label="Ir a Nosotros">Nosotros</a>
+        <a href="#servicios" class="nav-link" aria-label="Ir a Servicios">Servicios</a>
+        <a href="#impacto" class="nav-link" aria-label="Ir a Impacto">Impacto</a>
+        <a href="#normativa" class="nav-link" aria-label="Ir a Normativa">Normativa</a>
+        <a href="#contacto" class="nav-link cta" aria-label="Ir a Contacto">Contacto</a>
       </nav>
       
-      <button id="mobile-menu-button" class="menu-button" aria-label="Abrir menú" aria-expanded="false">
+      <button id="mobile-menu-button" class="menu-button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
       </button>
       
       <!-- Mobile Menu -->
-      <div id="mobile-menu" class="mobile-menu">
+      <div id="mobile-menu" class="mobile-menu" role="menu" aria-label="Menú de navegación móvil">
         <div class="mobile-menu-container">
-          <a href="#inicio" class="mobile-nav-link">Inicio</a>
-          <a href="#nosotros" class="mobile-nav-link">Nosotros</a>
-          <a href="#servicios" class="mobile-nav-link">Servicios</a>
-          <a href="#impacto" class="mobile-nav-link">Impacto Regional</a>
-          <a href="#normativa" class="mobile-nav-link">Normativa</a>
-          <a href="#contacto" class="mobile-nav-link mobile-cta">Contacto</a>
+          <a href="#inicio" class="mobile-nav-link" role="menuitem" aria-label="Ir a Inicio">Inicio</a>
+          <a href="#nosotros" class="mobile-nav-link" role="menuitem" aria-label="Ir a Nosotros">Nosotros</a>
+          <a href="#servicios" class="mobile-nav-link" role="menuitem" aria-label="Ir a Servicios">Servicios</a>
+          <a href="#impacto" class="mobile-nav-link" role="menuitem" aria-label="Ir a Impacto Regional">Impacto Regional</a>
+          <a href="#normativa" class="mobile-nav-link" role="menuitem" aria-label="Ir a Normativa">Normativa</a>
+          <a href="#contacto" class="mobile-nav-link mobile-cta" role="menuitem" aria-label="Ir a Contacto">Contacto</a>
         </div>
       </div>
     </div>
   </header>
   
   <style>
+    /* Skip to main link - Accessibility */
+    .skip-to-main-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #1E3A8A;
+      color: white;
+      padding: 8px 16px;
+      z-index: 10000;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+      font-weight: 600;
+      transition: top 0.3s;
+    }
+    
+    .skip-to-main-link:focus {
+      top: 0;
+    }
+    
     .header {
       position: fixed;
       top: 0;

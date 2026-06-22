@@ -1,0 +1,108 @@
+---
+// Dark Mode Toggle Component
+// Añade un botón para alternar entre modo claro y oscuro
+
+interface Props {
+  position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+}
+
+const { position = 'top-right' } = Astro.props;
+
+// Determinar posición CSS
+const positionStyle = position === 'top-right' 
+  ? 'top: 20px; right: 20px;' 
+  : position === 'top-left'
+    ? 'top: 20px; left: 20px;'
+    : position === 'bottom-right'
+      ? 'bottom: 20px; right: 20px;'
+      : 'bottom: 20px; left: 20px;';
+---
+
+<div class="dark-mode-wrapper" style={`position: fixed; ${positionStyle}; z-index: 9999;`}>
+  <button 
+    class="dark-mode-toggle" 
+    id="darkModeToggle"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode"
+  >
+    <span class="icon-light">☀️</span>
+    <span class="icon-dark">🌙</span>
+  </button>
+</div>
+
+<style>
+  .dark-mode-toggle {
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dark-mode-toggle:hover {
+    transform: scale(1.1);
+    background: #0056b3;
+  }
+
+  .icon-dark {
+    display: none;
+  }
+
+  /* Dark mode styles */
+  [data-theme="dark"] .dark-mode-toggle .icon-light {
+    display: none;
+  }
+
+  [data-theme="dark"] .dark-mode-toggle .icon-dark {
+    display: inline;
+  }
+
+  [data-theme="dark"] body {
+    background-color: #1a1a2e !important;
+    color: #eaeaea !important;
+  }
+
+  [data-theme="dark"] .navbar,
+  [data-theme="dark"] nav {
+    background-color: #16213e !important;
+    color: #eaeaea !important;
+  }
+
+  [data-theme="dark"] .card,
+  [data-theme="dark"] section {
+    background-color: #16213e !important;
+    color: #eaeaea !important;
+  }
+
+  [data-theme="dark"] a {
+    color: #0095ff !important;
+  }
+</style>
+
+<script>
+  // Dark Mode Toggle Logic
+  (function() {
+    const toggle = document.getElementById('darkModeToggle');
+    if (!toggle) return;
+
+    // Check for saved theme preference or default to 'light'
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    toggle.addEventListener('click', function() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  })();
+</script>

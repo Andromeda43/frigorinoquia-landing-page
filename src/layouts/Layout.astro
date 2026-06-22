@@ -2,6 +2,7 @@
 // Importar componentes
 import Navbar from '../components/Navbar/Navbar.astro';
 import Footer from '../components/Footer/Footer.astro';
+import DarkModeToggle from '../components/DarkModeToggle.astro';
 
 // Definir interfaz para las props
 interface Props {
@@ -65,11 +66,14 @@ const {
     <!-- Usar el componente Navbar -->
     <Navbar />
 
-    <main>
+    <main id="main-content">
       <slot />
     </main>
 
     <!-- Usar el componente Footer -->
     <Footer />
+
+    <!-- Dark Mode Toggle -->
+    <DarkModeToggle />
   </body>
 </html>
