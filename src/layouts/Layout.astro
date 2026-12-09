@@ -2,17 +2,23 @@
 // Importar componentes
 import Navbar from '../components/Navbar/Navbar.astro';
 import Footer from '../components/Footer/Footer.astro';
+import SEO from '../components/SEO/SEO.astro';
 
 // Definir interfaz para las props
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
+  structuredData?: boolean;
 }
 
 // Valores por defecto para las props
-const { 
+const {
+  noindex = false,
+  structuredData = false,
+
   title = "Frigorinoquia - Calidad certificada para la industria cárnica", 
-  description = "Planta de beneficio animal de nivel nacional con los más altos estándares de calidad y sanidad establecidos por el Decreto 1500."
+  description = "Planta de beneficio animal en Tauramena, Casanare, autorizada por el INVIMA (266B) bajo el Decreto 1500. Recepción, corrales, sacrificio, cuartos fríos y despacho."
 } = Astro.props;
 ---
 
@@ -22,9 +28,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <SEO title={title} description={description} noindex={noindex} structuredData={structuredData} />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

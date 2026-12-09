@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://frigorinoquia.com/sitemap.xml

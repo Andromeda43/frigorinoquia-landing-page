@@ -2,13 +2,13 @@
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 ---
 
-<SimpleLayout title="Gracias por contactarnos | Frigorinoquia" description="Hemos recibido tu mensaje y pronto nos pondremos en contacto contigo.">
+<SimpleLayout noindex title="Gracias por contactarnos | Frigorinoquia" description="Hemos recibido tu mensaje y pronto nos pondremos en contacto contigo.">
   <section style="position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
     <!-- Fondo con overlay azul (estilo consistente) -->
     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(to right, rgba(30, 58, 138, 0.05), rgba(17, 24, 39, 0.03));">
       <img 
         src="/images/hero-bg.jpg" 
-        alt="Fondo Frigorinoquia" 
+        alt="" aria-hidden="true" 
         style="width: 100%; height: 100%; object-fit: cover; opacity: 0.15;"
       />
     </div>

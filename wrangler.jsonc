@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frigorinoquia-landing",
+  // Cuenta de Cloudflare de Frigorinoquia (Informacion@frigorinoquia.com)
+  "account_id": "ee1d5b838e7889a4ef9eab05c2123646",
+  "main": "./dist/_worker.js/index.js",
+  // Usa la fecha de hoy al crear el proyecto; súbela cuando actualices dependencias.
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Las páginas prerenderizadas y archivos de /public se sirven directo como assets,
+    // sin invocar el Worker (más rápido y no consume peticiones del Worker).
+    "not_found_handling": "404-page"
+  },
+  // Videos del Hero (>25 MB, no caben como assets). Se sirven en /videos/* desde
+  // src/pages/videos/[file].ts. Subir con:
+  //   npx wrangler r2 object put frigorinoquia-media/videos/<archivo> --file media/videos/<archivo> --remote
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "frigorinoquia-media" }
+  ],
+  // Sin *.workers.dev: evita contenido duplicado frente a frigorinoquia.com.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Dominios propios. Cloudflare crea los registros DNS y certificados.
+  // www → frigorinoquia.com se redirige (301) con una Redirect Rule de la zona,
+  // porque los assets estáticos se sirven antes de ejecutar el Worker.
+  "routes": [
+    { "pattern": "frigorinoquia.com", "custom_domain": true },
+    { "pattern": "www.frigorinoquia.com", "custom_domain": true }
+  ]
+}
