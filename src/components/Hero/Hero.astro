@@ -1,5 +1,5 @@
 ---
-// Hero.astro - Portada: en escritorio texto a la izquierda y foto de la planta a la derecha; en móvil foto de fondo
+// Hero.astro - Portada a pantalla completa con la foto de la planta
 // y datos verificables.
 import { Image } from 'astro:assets';
 import heroBg from '../../assets/images/hero-bg.jpg';
@@ -183,33 +183,6 @@ const facts = [
   .hero__facts dd {
     font-size: var(--text-base);
     font-weight: 500;
-  }
-
-  /* Escritorio: texto sobre azul a la izquierda, foto de la planta a la derecha. */
-  @media (min-width: 1024px) {
-    .hero__media {
-      left: 44%;
-    }
-
-    .hero__shade {
-      background:
-        linear-gradient(90deg, var(--navy-950) 0%, rgba(12, 17, 27, 0) 28%),
-        linear-gradient(180deg, rgba(12, 17, 27, 0.55) 0%, rgba(12, 17, 27, 0) 20%);
-    }
-
-    .hero__content {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      flex: 1;
-      gap: var(--space-7);
-      padding-top: calc(var(--header-h) + var(--space-8));
-      padding-bottom: var(--space-9);
-    }
-
-    .hero__main {
-      max-width: calc(44vw - var(--space-9));
-    }
   }
 
   @media (max-width: 1023px) {
