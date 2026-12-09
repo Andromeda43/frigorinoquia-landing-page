@@ -1,5 +1,5 @@
 ---
-// Hero.astro - Portada a pantalla completa con foto/video, titular editorial
+// Hero.astro - Portada: en escritorio texto a la izquierda y foto de la planta a la derecha; en móvil foto de fondo
 // y datos verificables.
 import { Image } from 'astro:assets';
 import heroBg from '../../assets/images/hero-bg.jpg';
@@ -16,51 +16,52 @@ const facts = [
 ];
 ---
 
-<section id="inicio" class="hero on-dark grain">
+<section id="inicio" class="hero on-dark" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
-    <div class="hero__parallax" data-parallax="0.25">
+    <div class="hero__parallax" data-parallax="0.18">
       <Image
         src={heroBg}
         alt=""
         widths={[640, 960, 1280, 1920]}
         sizes="100vw"
         format="webp"
-        quality={72}
+        quality={74}
         loading="eager"
         fetchpriority="high"
         class="hero__img"
       />
-      <div id="hero-video" class="hero__video"></div>
     </div>
     <div class="hero__shade"></div>
   </div>
 
   <div class="container hero__content">
-    <p class="eyebrow" data-reveal data-reveal-delay="0.1">Planta de beneficio · Tauramena, Casanare</p>
-    <h1 class="hero__title" data-split="load">Beneficio bovino <em>con respaldo INVIMA.</em></h1>
-    <div class="hero__foot">
-      <p class="hero__lead" data-reveal data-reveal-delay="0.6">
-        Su ganado entra con guía SINIGAN y sale en canal refrigerada, inspeccionada y lista para vender. También despostamos res y cerdo.
+    <div class="hero__main">
+      <p class="eyebrow" data-reveal data-reveal-delay="0.1">Planta de beneficio · Tauramena, Casanare</p>
+      <h1 id="hero-title" class="hero__title" data-split="load">Beneficio bovino <em>con respaldo INVIMA</em></h1>
+      <p class="hero__lead" data-reveal data-reveal-delay="0.55">
+        Su ganado entra con guía SINIGAN y sale en canal refrigerada, inspeccionada y lista para vender.
       </p>
-      <div class="hero__actions" data-reveal data-reveal-delay="0.75">
-        <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
-          Programar beneficio <span class="btn__icon"><Icon name="arrow-right" /></span>
-        </a>
-        <a href="#beneficio" class="btn btn--ghost-dark btn--plain">Ver el proceso</a>
-      </div>
+    </div>
+    <div class="hero__actions" data-reveal data-reveal-delay="0.7">
+      <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
+        Programar beneficio <span class="btn__icon"><Icon name="arrow-right" /></span>
+      </a>
+      <a href="#beneficio" class="btn btn--ghost-dark btn--plain">Ver el proceso</a>
     </div>
   </div>
 
-  <dl class="container hero__facts" data-reveal="stagger" data-reveal-delay="0.9">
-    {
-      facts.map((f) => (
-        <div>
-          <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
-        </div>
-      ))
-    }
-  </dl>
+  <div class="hero__bar">
+    <dl class="container hero__facts" data-reveal="stagger" data-reveal-delay="0.85">
+      {
+        facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </section>
 
 <style>
@@ -83,12 +84,10 @@ const facts = [
 
   .hero__parallax {
     position: absolute;
-    inset: -12% 0;
+    inset: -10% 0;
   }
 
-  .hero__media :global(.hero__img),
-  .hero__video,
-  .hero__video :global(video) {
+  .hero__media :global(.hero__img) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -96,26 +95,28 @@ const facts = [
     object-fit: cover;
   }
 
-  .hero__video {
-    opacity: 0;
-    transition: opacity 600ms var(--ease-out);
-  }
-
-  .hero__video.is-ready {
-    opacity: 1;
-  }
-
+  /* Sombra solo donde va el texto: arriba (navegación) y abajo a la izquierda.
+     El resto de la foto queda a la vista. */
   .hero__shade {
     background:
-      linear-gradient(180deg, rgba(12, 17, 27, 0.55) 0%, rgba(12, 17, 27, 0) 30%),
-      linear-gradient(0deg, rgba(12, 17, 27, 0.95) 0%, rgba(12, 17, 27, 0.55) 45%, rgba(12, 17, 27, 0.2) 100%);
+      linear-gradient(180deg, rgba(12, 17, 27, 0.6) 0%, rgba(12, 17, 27, 0) 22%),
+      linear-gradient(0deg, rgba(12, 17, 27, 0.92) 0%, rgba(12, 17, 27, 0.55) 30%, rgba(12, 17, 27, 0) 62%),
+      linear-gradient(90deg, rgba(12, 17, 27, 0.45) 0%, rgba(12, 17, 27, 0) 55%);
   }
 
   .hero__content {
     position: relative;
     z-index: 1;
-    padding-top: calc(var(--header-h) + var(--space-9));
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding-top: calc(var(--header-h) + var(--space-10));
     padding-bottom: var(--space-8);
+  }
+
+  .hero__main {
+    max-width: 44rem;
   }
 
   .hero__content .eyebrow {
@@ -123,46 +124,51 @@ const facts = [
   }
 
   .hero__title {
-    font-size: var(--text-5xl);
+    font-size: clamp(2.5rem, 1.2rem + 3.6vw, 4.5rem);
     line-height: 0.95;
-    max-width: 12ch;
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
   }
 
   .hero__title em {
+    display: block;
     color: var(--amber-500);
-  }
-
-  .hero__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-6);
   }
 
   .hero__lead {
     font-size: var(--text-lg);
-    color: var(--on-dark-muted);
-    max-width: 40ch;
+    line-height: 1.55;
+    color: var(--on-dark);
+    opacity: 0.85;
+    max-width: 38ch;
   }
 
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+    flex-shrink: 0;
   }
 
-  .hero__facts {
+  .hero__bar {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    background: rgba(12, 17, 27, 0.72);
     border-top: 1px solid var(--border-dark);
   }
 
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
   .hero__facts div {
-    padding: var(--space-5) var(--space-4) var(--space-6) 0;
+    padding: var(--space-5) var(--space-4) var(--space-5) 0;
+  }
+
+  .hero__facts div + div {
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--border-dark);
   }
 
   .hero__facts dt {
@@ -175,13 +181,65 @@ const facts = [
   }
 
   .hero__facts dd {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     font-weight: 500;
   }
 
+  /* Escritorio: texto sobre azul a la izquierda, foto de la planta a la derecha. */
+  @media (min-width: 1024px) {
+    .hero__media {
+      left: 44%;
+    }
+
+    .hero__shade {
+      background:
+        linear-gradient(90deg, var(--navy-950) 0%, rgba(12, 17, 27, 0) 28%),
+        linear-gradient(180deg, rgba(12, 17, 27, 0.55) 0%, rgba(12, 17, 27, 0) 20%);
+    }
+
+    .hero__content {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      flex: 1;
+      gap: var(--space-7);
+      padding-top: calc(var(--header-h) + var(--space-8));
+      padding-bottom: var(--space-9);
+    }
+
+    .hero__main {
+      max-width: calc(44vw - var(--space-9));
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .hero__content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+  }
+
   @media (max-width: 767px) {
-    .hero__title {
-      margin-bottom: var(--space-6);
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__content {
+      padding-top: calc(var(--header-h) + var(--space-9));
+      padding-bottom: var(--space-7);
+      min-height: 78svh;
+      justify-content: flex-end;
+    }
+
+    .hero__shade {
+      background:
+        linear-gradient(180deg, rgba(12, 17, 27, 0.6) 0%, rgba(12, 17, 27, 0.1) 25%),
+        linear-gradient(0deg, rgba(12, 17, 27, 0.95) 0%, rgba(12, 17, 27, 0.6) 45%, rgba(12, 17, 27, 0.15) 75%);
+    }
+
+    .hero__lead {
+      font-size: var(--text-base);
     }
 
     .hero__actions,
@@ -201,8 +259,15 @@ const facts = [
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .hero__facts div {
-      padding-block: var(--space-4);
+    .hero__facts div,
+    .hero__facts div + div {
+      padding: var(--space-4) var(--space-3) var(--space-4) 0;
+      border-left: 0;
+    }
+
+    .hero__facts div:nth-child(even) {
+      padding-left: var(--space-4);
+      border-left: 1px solid var(--border-dark);
     }
 
     .hero__facts div:nth-child(n + 3) {
@@ -210,30 +275,3 @@ const facts = [
     }
   }
 </style>
-
-<script>
-  // Video aéreo solo en pantallas grandes, sin ahorro de datos ni movimiento reducido.
-  function loadVideo() {
-    const box = document.getElementById('hero-video');
-    if (!box) return;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (window.innerWidth < 768 || conn?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const video = document.createElement('video');
-    Object.assign(video, { autoplay: true, loop: true, muted: true, playsInline: true });
-    video.setAttribute('aria-hidden', 'true');
-    for (const [src, type] of [
-      ['/videos/planta-aereo.webm', 'video/webm'],
-      ['/videos/planta-aereo.mp4', 'video/mp4'],
-    ]) {
-      const s = document.createElement('source');
-      s.src = src;
-      s.type = type;
-      video.appendChild(s);
-    }
-    video.addEventListener('loadeddata', () => box.classList.add('is-ready'), { once: true });
-    box.appendChild(video);
-  }
-
-  if (document.readyState === 'complete') loadVideo();
-  else window.addEventListener('load', loadVideo, { once: true });
-</script>
