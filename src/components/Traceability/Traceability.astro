@@ -1,184 +1,205 @@
 ---
 // Traceability.astro - Cadena de trazabilidad del animal al corte.
 // Se usa en la portada y en /desposte.
+import Icon from '../Icon/Icon.astro';
 import { traceabilityChain } from '../../data/business';
 
 interface Props {
-  /** Título visible de la sección. */
   title?: string;
   intro?: string;
 }
 
 const {
-  title = 'Trazabilidad garantizada del animal al corte',
+  title = 'Trazabilidad del animal al corte',
   intro = 'Cada canal, cada corte y cada canastilla que sale de Frigorinoquia se puede rastrear hasta el animal de origen. Los datos se registran en la fuente, en tiempo real, sin anotaciones a mano.',
 } = Astro.props;
+
+const proofs = [
+  { icon: 'scale', title: 'Báscula conectada', text: 'El peso se lee de la báscula electrónica; nadie lo digita.' },
+  { icon: 'tag', title: 'Etiqueta al instante', text: 'Cada corte o canastilla sale con lote, fechas, cliente y conservación.' },
+  { icon: 'file', title: 'Documentos en cada despacho', text: 'Guía de transporte, certificado de rendimiento y de calidad.' },
+  { icon: 'route', title: 'Respuesta inmediata', text: 'Ante un reclamo sabemos de qué animal y de qué lote viene el producto.' },
+] as const;
 ---
 
-<section id="trazabilidad" class="trace-section" aria-labelledby="trace-title">
-  <div class="trace-container">
-    <div class="trace-header">
-      <span class="trace-eyebrow">Nuestra mayor garantía</span>
-      <h2 id="trace-title">{title}</h2>
-      <p>{intro}</p>
-    </div>
+<section id="trazabilidad" class="section section--dark on-dark" aria-labelledby="trace-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Nuestra mayor garantía</p>
+      <h2 class="h2" id="trace-title">{title}</h2>
+      <p class="lead">{intro}</p>
+    </header>
 
-    <ol class="trace-chain">
-      {traceabilityChain.map((item, i) => (
-        <li class="trace-step">
-          <span class="trace-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{item.step}</h3>
-          <p>{item.detail}</p>
-        </li>
-      ))}
+    <ol class="chain reveal">
+      {
+        traceabilityChain.map((item, i) => (
+          <li class="chain__step">
+            <span class="chain__num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="chain__title">{item.step}</h3>
+              <p>{item.detail}</p>
+            </div>
+          </li>
+        ))
+      }
     </ol>
 
-    <div class="trace-proof">
-      <div class="trace-proof-item">
-        <strong>Báscula conectada</strong>
-        <span>El peso se lee directo de la báscula electrónica: no se digita.</span>
-      </div>
-      <div class="trace-proof-item">
-        <strong>Etiqueta al instante</strong>
-        <span>Cada corte o canastilla se etiqueta con lote, fechas, cliente y conservación.</span>
-      </div>
-      <div class="trace-proof-item">
-        <strong>Documentos en cada despacho</strong>
-        <span>Guía de transporte, certificado de rendimiento y certificado de calidad.</span>
-      </div>
-      <div class="trace-proof-item">
-        <strong>Respuesta inmediata</strong>
-        <span>Ante cualquier consulta, sabemos de qué animal y de qué lote viene un producto.</span>
-      </div>
-    </div>
+    <ul class="proofs">
+      {
+        proofs.map((p) => (
+          <li class="reveal">
+            <span class="proofs__icon"><Icon name={p.icon} /></span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
-  .trace-section {
-    padding: 5rem 0;
-    background: linear-gradient(180deg, #0F1E4D 0%, #1E3A8A 100%);
-    color: #fff;
-  }
-
-  .trace-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .trace-header {
-    text-align: center;
-    max-width: 760px;
-    margin: 0 auto 3rem;
-  }
-
-  .trace-eyebrow {
-    display: inline-block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #FCA5A5;
-    margin-bottom: 0.75rem;
-  }
-
-  .trace-header h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-  }
-
-  .trace-header p {
-    color: #DBEAFE;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-  }
-
-  .trace-chain {
+  .chain {
     list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 1rem;
-  }
-
-  @media (max-width: 1100px) {
-    .trace-chain {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .trace-chain {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 400px) {
-    .trace-chain {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .trace-step {
+    gap: var(--space-5);
     position: relative;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 0.75rem;
-    padding: 1.25rem 1.125rem;
   }
 
-  .trace-number {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: #FCA5A5;
-    margin-bottom: 0.5rem;
+  .chain::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: var(--border-dark);
   }
 
-  .trace-step h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+  .chain__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
-  .trace-step p {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: #DBEAFE;
+  .chain__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--navy-950);
+    border: 1px solid var(--amber-500);
+    color: var(--amber-500);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    position: relative;
   }
 
-  .trace-proof {
-    margin-top: 2.5rem;
+  .chain__title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .chain__step p {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--on-dark-muted);
+  }
+
+  .proofs {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-9);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border-dark);
   }
 
-  .trace-proof-item {
-    border-left: 3px solid #BE123C;
-    padding: 0.25rem 0 0.25rem 1rem;
+  .proofs li {
+    display: flex;
+    gap: var(--space-4);
   }
 
-  .trace-proof-item strong {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1rem;
-    margin-bottom: 0.25rem;
+  .proofs__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background: rgba(248, 159, 14, 0.12);
+    color: var(--amber-500);
   }
 
-  .trace-proof-item span {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: #DBEAFE;
+  .proofs__icon :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .proofs h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+  }
+
+  .proofs p {
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1023px) {
+    .chain {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: var(--space-7);
+    }
+
+    .chain::before {
+      display: none;
+    }
+
+    .proofs {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .chain {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .chain__step {
+      flex-direction: row;
+      padding-bottom: var(--space-5);
+    }
+
+    .chain__step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 40px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border-dark);
+    }
+
+    .chain__num {
+      flex-shrink: 0;
+    }
+
+    .proofs {
+      grid-template-columns: 1fr;
+      margin-top: var(--space-6);
+    }
   }
 </style>

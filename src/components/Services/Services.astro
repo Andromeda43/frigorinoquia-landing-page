@@ -1,578 +1,282 @@
 ---
-// Services.astro - Componente mejorado de servicios
+// Services.astro - Las dos líneas de servicio y el proceso de beneficio.
 import { Image } from 'astro:assets';
+import Icon from '../Icon/Icon.astro';
+import { beneficioServices } from '../../data/business';
+import planta from '../../assets/images/hero-bg.jpg';
+import empaque from '../../assets/images/desposte/empaque-al-vacio.jpg';
 import recepcion from '../../assets/images/services/recepcion.jpg';
 import corrales from '../../assets/images/services/corrales.jpg';
 import sacrificio from '../../assets/images/services/sacrificio.jpg';
 import cuartosFrios from '../../assets/images/services/cuartos-frios.jpg';
 import despacho from '../../assets/images/services/despacho.jpg';
-import empaqueVacio from '../../assets/images/desposte/empaque-al-vacio.jpg';
 
-// Imágenes optimizadas en el build (WebP, varios tamaños, carga diferida).
-const imgProps = {
-  widths: [400, 800],
-  sizes: '(max-width: 768px) 100vw, 400px',
-  format: 'webp',
-  quality: 75,
-  loading: 'lazy',
-  decoding: 'async',
-} as const;
+const stepImages = [
+  { src: recepcion, alt: 'Bovino con código de identificación en la zona de recepción' },
+  { src: corrales, alt: 'Corrales de reposo de la planta Frigorinoquia' },
+  { src: sacrificio, alt: 'Línea de beneficio bovino con inspección sanitaria' },
+  { src: cuartosFrios, alt: 'Canales refrigeradas en el cuarto frío' },
+  { src: despacho, alt: 'Canales marcadas y listas para despacho' },
+];
+
+const lines = [
+  {
+    id: 'linea-beneficio',
+    audience: 'Para ganaderos y comercializadores de ganado',
+    title: 'Planta de beneficio bovino',
+    image: planta,
+    alt: 'Vista aérea de la planta de beneficio Frigorinoquia en Tauramena',
+    points: [
+      'Recepción con guía SINIGAN y código único por animal',
+      'Inspección ante y post mortem bajo el Decreto 1500',
+      'Peso en pie, peso en caliente y rendimiento en canal',
+      'Despacho refrigerado con guía numerada y precinto',
+    ],
+    cta: { href: '#beneficio', label: 'Ver el proceso de beneficio' },
+  },
+  {
+    id: 'linea-desposte',
+    audience: 'Para carnicerías, supermercados y distribuidores',
+    title: 'Sala de desposte mixto',
+    image: empaque,
+    alt: 'Cortes de res empacados al vacío y etiquetados en la sala de desposte',
+    points: [
+      'Desposte bovino y porcino según su ficha técnica',
+      'Empaque al vacío, termoencogido o a granel en canastillas',
+      'Etiqueta con lote, fechas, peso y conservación',
+      'Desposte por maquila con certificado de rendimiento',
+    ],
+    cta: { href: '/desposte', label: 'Conocer la sala de desposte' },
+  },
+];
 ---
 
-<section id="servicios" class="services-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Nuestros Servicios</h2>
-        <p>Del animal en pie al corte empacado: beneficio bovino y sala de desposte mixto autorizada por el INVIMA (266BDM), con trazabilidad en cada etapa.</p>
-      </div>
-      
-      <div class="services-grid">
-        <!-- Servicio 1: Recepción y Codificación -->
-        <div class="service-card">
-          <div class="service-image">
-            <Image src={recepcion} alt="Recepción y codificación de ganado bovino en Frigorinoquia, Tauramena" {...imgProps} />
-            <div class="service-overlay"></div>
-          </div>
-          
-          <div class="service-content">
-            <div class="service-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-            </div>
-            <h3>Recepción y Codificación</h3>
-            <p>Asignamos un código único a cada cliente y animal, permitiendo una trazabilidad completa desde la llegada a nuestras instalaciones.</p>
-            <ul class="service-features">
-              <li>Sistema de codificación avanzado</li>
-              <li>Registro detallado de procedencia</li>
-              <li>Personal capacitado para manejo adecuado</li>
-            </ul>
-            <div class="service-badge">Trazabilidad Completa</div>
-          </div>
-        </div>
-        
-        <!-- Servicio 2: Corrales -->
-        <div class="service-card">
-          <div class="service-image">
-            <Image src={corrales} alt="Corrales de reposo para ganado en la planta de beneficio Frigorinoquia" {...imgProps} />
-            <div class="service-overlay"></div>
-          </div>
-          
-          <div class="service-content">
-            <div class="service-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
-              </svg>
-            </div>
-            <h3>Servicio de Corrales</h3>
-            <p>Cuidamos cada detalle para garantizar el bienestar de sus animales en instalaciones diseñadas para su comodidad y seguridad.</p>
-            <ul class="service-features">
-              <li>Capacidad para 500 animales</li>
-              <li>Diseño que reduce el estrés animal</li>
-              <li>Supervisión constante por expertos</li>
-            </ul>
-            <div class="service-badge">Bienestar Animal</div>
-          </div>
-        </div>
-        
-        <!-- Servicio 3: Sacrificio -->
-        <div class="service-card">
-          <div class="service-image">
-            <Image src={sacrificio} alt="Línea de beneficio animal bajo Decreto 1500 en Frigorinoquia" {...imgProps} />
-            <div class="service-overlay"></div>
-          </div>
-          
-          <div class="service-content">
-            <div class="service-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <h3>Servicio de Sacrificio</h3>
-            <p>Cumplimos rigurosamente con las normativas del Decreto 1500 de 2007, utilizando tecnologías de vanguardia para garantizar la inocuidad.</p>
-            <ul class="service-features">
-              <li>Métodos humanitarios</li>
-              <li>Equipamiento de alta tecnología</li>
-              <li>Supervisión veterinaria constante</li>
-            </ul>
-            <div class="service-badge">Máxima Calidad</div>
-          </div>
-        </div>
-        
-        <!-- Servicio 4: Cuartos Fríos -->
-        <div class="service-card">
-          <div class="service-image">
-            <Image src={cuartosFrios} alt="Cuartos fríos para conservación de canales en Frigorinoquia" {...imgProps} />
-            <div class="service-overlay"></div>
-          </div>
-          
-          <div class="service-content">
-            <div class="service-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <h3>Cuartos Fríos</h3>
-            <p>Nuestras instalaciones mantienen las canales a una temperatura óptima de 4°C, preservando la frescura y propiedades de la carne.</p>
-            <ul class="service-features">
-              <li>Control preciso de temperatura</li>
-              <li>Monitoreo 24 horas</li>
-              <li>Sistemas de respaldo garantizados</li>
-            </ul>
-            <div class="service-badge">Conservación Óptima</div>
-          </div>
-        </div>
-        
-        <!-- Servicio 5: Despacho -->
-        <div class="service-card">
-          <div class="service-image">
-            <Image src={despacho} alt="Despacho refrigerado de carne en canal desde Frigorinoquia" {...imgProps} />
-            <div class="service-overlay"></div>
-          </div>
-          
-          <div class="service-content">
-            <div class="service-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h3>Servicio de Despacho</h3>
-            <p>Cargamos cuidadosamente las canales beneficiadas, utilizando precintos únicos que certifican la salida de nuestra planta.</p>
-            <ul class="service-features">
-              <li>Sistema de precintos de seguridad</li>
-              <li>Verificación final de calidad</li>
-              <li>Documentación completa por envío</li>
-            </ul>
-            <div class="service-badge">Seguridad Garantizada</div>
-          </div>
-        </div>
-        
-        <!-- Sala de Desposte -->
-        <div class="service-card service-card-featured">
-          <div class="service-image">
-            <Image src={empaqueVacio} alt="Corte de res empacado al vacío y etiquetado con lote de desposte en Frigorinoquia" {...imgProps} />
-            <div class="service-overlay"></div>
-          </div>
+<section id="servicios" class="section section--surface">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Servicios</p>
+      <h2 class="h2">Del animal en pie al corte empacado</h2>
+      <p class="lead">
+        Dos servicios en la misma planta y bajo la misma cadena de frío. Puede contratar solo el beneficio o llevar sus
+        canales directamente al desposte.
+      </p>
+    </header>
 
-          <div class="service-content">
-            <div class="service-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-              </svg>
+    <div class="lines">
+      {
+        lines.map((l) => (
+          <article class="line card reveal" id={l.id}>
+            <div class="line__media">
+              <Image src={l.image} alt={l.alt} widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 580px" format="webp" quality={72} loading="lazy" />
             </div>
-            <h3>Sala de Desposte Mixto</h3>
-            <p>Despiece de canales bovinas y porcinas con empaque al vacío, termoencogido o a granel, etiquetado por lote y listo para su punto de venta.</p>
-            <ul class="service-features">
-              <li>Cortes según la ficha técnica de cada cliente</li>
-              <li>Empaque al vacío y termoencogido</li>
-              <li>Certificado de rendimiento por lote</li>
-            </ul>
-            <a href="/desposte" class="service-link">Conoce la sala de desposte →</a>
-          </div>
-        </div>
-
-        <!-- Servicios Personalizados -->
-        <div class="service-card service-cta">
-          <div class="service-cta-content">
-            <div class="service-cta-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-              </svg>
+            <div class="line__body">
+              <p class="line__audience">{l.audience}</p>
+              <h3 class="line__title">{l.title}</h3>
+              <ul class="check-list">
+                {l.points.map((p) => <li>{p}</li>)}
+              </ul>
+              <a href={l.cta.href} class="link-arrow">
+                {l.cta.label} <Icon name="arrow-right" />
+              </a>
             </div>
-            <h3>Servicios Personalizados</h3>
-            <p>Adaptamos nuestros servicios a las necesidades específicas de cada cliente. Contáctenos para conocer cómo podemos apoyar su negocio.</p>
-            <a href="/#contacto" class="service-button">Contáctanos</a>
-          </div>
-        </div>
-      </div>
+          </article>
+        ))
+      }
     </div>
-  </section>
-  
-  <style>
-    /* Estilos base de la sección */
-    .services-section {
-      padding: 5rem 0;
-      background-color: #F9FAFB;
-      position: relative;
-    }
-    
-    .services-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(to right, #1E3A8A, #3B82F6);
-    }
-    
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      box-sizing: border-box;
-    }
-    
-    /* Encabezado de sección */
-    .section-header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-    
-    .section-header h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #1E3A8A;
-      margin-bottom: 1rem;
-      position: relative;
-      display: inline-block;
-    }
-    
-    .section-header h2::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 3px;
-      background-color: #BE123C;
-      position: absolute;
-      bottom: -0.75rem;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-    
-    .section-header p {
-      max-width: 700px;
-      margin: 0 auto;
-      color: #4B5563;
-      font-size: 1.125rem;
-      line-height: 1.6;
-    }
-    
-    .service-link {
-      display: inline-block;
-      margin-top: auto;
-      padding-top: 1rem;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      color: #BE123C;
-      text-decoration: none;
+
+    <div id="beneficio" class="process">
+      <div class="process__head reveal">
+        <h3 class="process__title">Proceso de beneficio</h3>
+        <p>Cada etapa queda registrada con el código del animal.</p>
+      </div>
+      <ol class="process__grid">
+        {
+          beneficioServices.map((s, i) => (
+            <li class="step card reveal">
+              <div class="step__media">
+                <Image src={stepImages[i].src} alt={stepImages[i].alt} widths={[320, 480]} sizes="(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 240px" format="webp" quality={70} loading="lazy" />
+              </div>
+              <div class="step__body">
+                <span class="step__num">Paso {i + 1}</span>
+                <h4 class="step__title">{s.name}</h4>
+                <p>{s.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lines {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+
+  .line {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .line__media {
+    background: var(--surface-2);
+  }
+
+  .line__media :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .line__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+    padding: var(--space-6);
+  }
+
+  .line__audience {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-subtle);
+  }
+
+  .line__title {
+    font-size: var(--text-2xl);
+    margin-top: calc(var(--space-2) * -1);
+  }
+
+  .line .check-list {
+    flex: 1;
+    align-content: start;
+  }
+
+  .line .check-list li {
+    font-size: var(--text-base);
+  }
+
+  .process {
+    margin-top: var(--space-9);
+  }
+
+  .process__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+
+  .process__title {
+    font-size: var(--text-2xl);
+  }
+
+  .process__head p {
+    color: var(--text-muted);
+  }
+
+  .process__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
+  }
+
+  .step {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step__media {
+    background: var(--surface-2);
+  }
+
+  .step__media :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .step__body {
+    padding: var(--space-4);
+  }
+
+  .step__num {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy-700);
+    margin-bottom: var(--space-1);
+  }
+
+  .step__title {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .step__body p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1023px) {
+    .process__grid {
+      grid-template-columns: repeat(6, 1fr);
     }
 
-    .service-link:hover,
-    .service-link:focus-visible {
-      text-decoration: underline;
+    .step {
+      grid-column: span 2;
     }
 
-    .service-card-featured {
-      outline: 2px solid #BE123C;
-      outline-offset: -2px;
+    .step:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .lines {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .process__grid {
+      grid-template-columns: 1fr;
     }
 
-    /* Grid de servicios */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 2rem;
-      width: 100%;
-      box-sizing: border-box;
+    .step,
+    .step:nth-child(4) {
+      grid-column: auto;
+      flex-direction: row;
     }
-    
-    /* Tarjeta de servicio */
-    .service-card {
-      background-color: white;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      flex-direction: column;
+
+    .step__media {
+      width: 112px;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+    }
+
+    .step__media :global(img) {
       height: 100%;
-      position: relative;
-      width: 100%;
-      box-sizing: border-box;
+      aspect-ratio: auto;
     }
-    
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    .line__body {
+      padding: var(--space-5);
     }
-    
-    /* Imagen del servicio */
-    .service-image {
-      position: relative;
-      height: 200px;
-      overflow: hidden;
-    }
-    
-    .service-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    
-    .service-card:hover .service-image img {
-      transform: scale(1.05);
-    }
-    
-    .service-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
-      z-index: 1;
-    }
-    
-    /* Contenido del servicio */
-    .service-content {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      position: relative;
-    }
-    
-    .service-icon {
-      width: 50px;
-      height: 50px;
-      background-color: rgba(30, 58, 138, 0.1);
-      color: #1E3A8A;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: -40px;
-      margin-bottom: 1rem;
-      position: relative;
-      z-index: 2;
-      border: 4px solid white;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
-    
-    .service-icon svg {
-      width: 24px;
-      height: 24px;
-    }
-    
-    .service-content h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #1E293B;
-      margin-bottom: 0.75rem;
-    }
-    
-    .service-content p {
-      color: #4B5563;
-      margin-bottom: 1.25rem;
-      line-height: 1.6;
-      flex-grow: 1;
-    }
-    
-    /* Características del servicio */
-    .service-features {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.5rem 0;
-    }
-    
-    .service-features li {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: #64748B;
-    }
-    
-    .service-features li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: #1E3A8A;
-      font-weight: bold;
-    }
-    
-    /* Badge del servicio */
-    .service-badge {
-      display: inline-block;
-      background-color: rgba(30, 58, 138, 0.1);
-      color: #1E3A8A;
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      margin-top: auto;
-    }
-    
-    /* Tarjeta CTA */
-    .service-cta {
-      background: linear-gradient(135deg, #1E3A8A, #2563EB);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    
-    .service-cta:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.4), 0 4px 6px -2px rgba(30, 58, 138, 0.2);
-    }
-    
-    .service-cta-content {
-      padding: 2.5rem 1.5rem;
-    }
-    
-    .service-cta-icon {
-      width: 60px;
-      height: 60px;
-      background-color: rgba(255, 255, 255, 0.2);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-    }
-    
-    .service-cta-icon svg {
-      width: 30px;
-      height: 30px;
-      color: white;
-    }
-    
-    .service-cta h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: white;
-    }
-    
-    .service-cta p {
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 2rem;
-      line-height: 1.6;
-    }
-    
-    .service-button {
-      display: inline-block;
-      background-color: white;
-      color: #1E3A8A;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.375rem;
-      text-decoration: none;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .service-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
-    
-    /* Media queries para responsividad */
-    @media (max-width: 1200px) {
-      .services-grid {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .section-header h2 {
-        font-size: 2rem;
-      }
-      
-      .services-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 1.5rem;
-      }
-      
-      .service-image {
-        height: 180px;
-      }
-    }
-    
-    @media (max-width: 640px) {
-      .services-section {
-        padding: 4rem 0;
-      }
-      
-      .container {
-        padding: 0 1.5rem;
-      }
-      
-      .section-header {
-        margin-bottom: 2.5rem;
-      }
-      
-      .section-header h2 {
-        font-size: 1.75rem;
-      }
-      
-      .services-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding-right: 0;
-      }
-      
-      .service-content {
-        padding: 1.25rem;
-      }
-      
-      .service-features li {
-        font-size: 0.9rem;
-      }
-    }
-    
-    /* Animaciones */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .service-card {
-      opacity: 0;
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    .service-card:nth-child(1) { animation-delay: 0.1s; }
-    .service-card:nth-child(2) { animation-delay: 0.2s; }
-    .service-card:nth-child(3) { animation-delay: 0.3s; }
-    .service-card:nth-child(4) { animation-delay: 0.4s; }
-    .service-card:nth-child(5) { animation-delay: 0.5s; }
-    .service-card:nth-child(6) { animation-delay: 0.6s; }
-  </style>
-  
-  <script>
-    // Activar animaciones cuando los elementos entran en el viewport
-    document.addEventListener('DOMContentLoaded', function() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const element = entry.target as HTMLElement;
-            element.style.animationPlayState = 'running';
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.1
-      });
-      
-      const cards = document.querySelectorAll('.service-card');
-      cards.forEach(card => {
-        const cardElement = card as HTMLElement;
-        cardElement.style.animationPlayState = 'paused';
-        observer.observe(card);
-      });
-    });
-  </script>
+  }
+</style>

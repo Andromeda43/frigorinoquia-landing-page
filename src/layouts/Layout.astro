@@ -1,10 +1,10 @@
 ---
-// Importar componentes
+// Layout.astro - Estructura común de todas las páginas.
+import '../styles/site.css';
 import Navbar from '../components/Navbar/Navbar.astro';
 import Footer from '../components/Footer/Footer.astro';
 import SEO from '../components/SEO/SEO.astro';
 
-// Definir interfaz para las props
 interface Props {
   title: string;
   description?: string;
@@ -13,69 +13,57 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
 }
 
-// Valores por defecto para las props
 const {
+  title,
+  description = 'Planta de beneficio bovino y sala de desposte mixto en Tauramena, Casanare. INVIMA 266BDM. Desposte, empaque al vacío y termoencogido con trazabilidad completa.',
   noindex = false,
   ogImage,
   jsonLd,
-
-  title = "Frigorinoquia - Calidad certificada para la industria cárnica", 
-  description = "Planta de beneficio bovino y sala de desposte mixto en Tauramena, Casanare. INVIMA 266BDM. Desposte, empaque al vacío y termoencogido con trazabilidad completa."
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1733" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <SEO title={title} description={description} noindex={noindex} ogImage={ogImage} jsonLd={jsonLd} />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Merriweather:wght@300;400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- CSS básico -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      
-      html {
-        scroll-behavior: smooth;
-        overflow-x: hidden;
-      }
-      
-      body {
-        font-family: 'Merriweather', serif;
-        color: #1F2937;
-        line-height: 1.5;
-        overflow-x: hidden;
-        width: 100%;
-        position: relative;
-      }
-      
-      /* Fix para iOS Safari 100vh issue */
-      @supports (-webkit-touch-callout: none) {
-        .h-screen, [style*="height: 100vh"] {
-          height: -webkit-fill-available;
-        }
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600&display=swap"
+    />
   </head>
   <body>
-    <!-- Usar el componente Navbar -->
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <Navbar />
-
-    <main>
+    <main id="contenido">
       <slot />
     </main>
-
-    <!-- Usar el componente Footer -->
     <Footer />
+
+    <script>
+      // Aparición suave (opacity + transform). reduced-motion se respeta en CSS.
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
   </body>
 </html>

@@ -1,27 +1,21 @@
 ---
+// Portada. Patrón: marketing / home (promesa → prueba → oferta → objeciones → conversión).
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero/Hero.astro';
-import About from '../components/About/About.astro';
-import ImpactMap from '../components/ImpactMap/ImpactMap';
 import Services from '../components/Services/Services.astro';
-import Differentiators from '../components/Differentiators/Differentiators.astro';
-import Testimonials from '../components/Testimonials/Testimonials.astro';
-import Compliance from '../components/Compliance/Compliance.astro';
-import Resources from '../components/Resources/Resources.astro';
-import Contact from '../components/Contact/Contact.astro';
-import FAQ from '../components/FAQ/FAQ.astro';
 import Traceability from '../components/Traceability/Traceability.astro';
+import Coverage from '../components/Coverage/Coverage.astro';
+import About from '../components/About/About.astro';
+import FAQ from '../components/FAQ/FAQ.astro';
+import Contact from '../components/Contact/Contact.astro';
 ---
 
-<Layout
-  title="Frigorinoquia | Planta de beneficio bovino y desposte en Casanare"
->
+<Layout title="Frigorinoquia | Planta de beneficio bovino y desposte en Casanare">
   <Hero />
-  <About />
   <Services />
   <Traceability />
-  <ImpactMap client:only="react" />
-  <Compliance />
-  <Contact />
+  <Coverage />
+  <About />
   <FAQ />
+  <Contact />
 </Layout>

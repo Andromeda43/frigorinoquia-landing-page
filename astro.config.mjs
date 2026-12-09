@@ -1,6 +1,5 @@
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
 import cloudflare from '@astrojs/cloudflare';
 
 // Las páginas públicas (/, /gracias, 404) se prerenderizan y se sirven como
@@ -18,5 +17,4 @@ export default defineConfig({
     // Expone los bindings de wrangler.jsonc también en `astro dev`.
     platformProxy: { enabled: true },
   }),
-  integrations: [react()],
 });

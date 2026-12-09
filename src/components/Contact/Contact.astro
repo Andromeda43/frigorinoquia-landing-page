@@ -1,837 +1,368 @@
 ---
-// Contact.astro - Componente para la sección principal de contacto
+// Contact.astro - Solicitud de cotización + canales directos.
+// El formulario se envía con FormSubmit al correo de la empresa.
+import Icon from '../Icon/Icon.astro';
+import { business } from '../../data/business';
+
+const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
+const a = business.address;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Frigorinoquia Tauramena Casanare')}`;
 ---
 
-<section id="contacto" class="contact-section">
-  <div class="contact-container">
-    <div class="contact-header">
-      <h2>Contacto</h2>
-      <p>Estamos aquí para responder a tus preguntas y ayudarte a encontrar la mejor solución para tus necesidades.</p>
-    </div>
-    
-    <div class="contact-main-grid">
-      <!-- Formulario de contacto -->
-      <div class="contact-form-wrapper">
-        <div class="contact-form-card">
-          <h3>Envíanos un mensaje</h3>
-          
-          <form id="contact-form" class="contact-form" action="https://formsubmit.co/informacion@frigorinoquia.com" method="POST">
-            <!-- Campos ocultos para configuración del formulario -->
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_subject" value="Nuevo mensaje desde el sitio web">
-            <input type="hidden" name="_next" value="https://frigorinoquia.com/gracias">
-            
-            <!-- Tipo de cliente -->
-            <div class="contact-form-field">
-              <label class="contact-label">Tipo de cliente</label>
-              <div class="contact-radio-group">
-                <div class="contact-radio">
-                  <input type="radio" id="type-distribuidor" name="client-type" value="Distribuidor" class="contact-radio-input" checked />
-                  <label for="type-distribuidor" class="contact-radio-label">
-                    Distribuidor
-                  </label>
-                </div>
-                <div class="contact-radio">
-                  <input type="radio" id="type-productor" name="client-type" value="Productor" class="contact-radio-input" />
-                  <label for="type-productor" class="contact-radio-label">
-                    Productor
-                  </label>
-                </div>
-                <div class="contact-radio">
-                  <input type="radio" id="type-otro" name="client-type" value="Otro" class="contact-radio-input" />
-                  <label for="type-otro" class="contact-radio-label">
-                    Otro
-                  </label>
-                </div>
+<section id="contacto" class="section section--surface">
+  <div class="container contact">
+    <div class="contact__intro reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2 class="h2">Solicite una cotización</h2>
+      <p class="lead">
+        Cuéntenos qué necesita: beneficio, desposte, empaque o maquila. Le respondemos en horario hábil.
+      </p>
+
+      <a href={waUrl} class="btn btn--primary contact__wa" target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Escribir por WhatsApp
+      </a>
+
+      <ul class="channels">
+        {
+          business.phones.map((p) => (
+            <li>
+              <span class="icon-badge"><Icon name="phone" /></span>
+              <div>
+                <span class="channels__label">Teléfono</span>
+                <a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>
               </div>
-            </div>
-            
-            <!-- Nombre y Email -->
-            <div class="contact-form-row">
-              <div class="contact-form-field">
-                <label for="name" class="contact-label">Nombre completo</label>
-                <input 
-                  type="text" 
-                  id="name" 
-                  name="name" 
-                  class="contact-input"
-                  placeholder="Tu nombre"
-                  required
-                />
-              </div>
-              <div class="contact-form-field">
-                <label for="email" class="contact-label">Correo electrónico</label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  name="email" 
-                  class="contact-input"
-                  placeholder="tu@email.com"
-                  required
-                />
-              </div>
-            </div>
-            
-            <!-- Teléfono y Asunto -->
-            <div class="contact-form-row">
-              <div class="contact-form-field">
-                <label for="phone" class="contact-label">Teléfono</label>
-                <input 
-                  type="tel" 
-                  id="phone" 
-                  name="phone" 
-                  class="contact-input"
-                  placeholder="Tu número de teléfono"
-                />
-              </div>
-              <div class="contact-form-field">
-                <label for="subject" class="contact-label">Asunto</label>
-                <select 
-                  id="subject" 
-                  name="subject" 
-                  class="contact-select"
-                  required
-                >
-                  <option value="" disabled selected>Selecciona un asunto</option>
-                  <option value="Solicitud de información">Solicitud de información</option>
-                  <option value="Solicitud de cotización">Solicitud de cotización</option>
-                  <option value="Servicio al cliente">Servicio al cliente</option>
-                  <option value="Reclamo">Reclamo</option>
-                  <option value="Otro">Otro</option>
-                </select>
-              </div>
-            </div>
-            
-            <!-- Mensaje -->
-            <div class="contact-form-field">
-              <label for="message" class="contact-label">Mensaje</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows="5" 
-                class="contact-textarea"
-                placeholder="¿En qué podemos ayudarte?"
-                required
-              ></textarea>
-            </div>
-            
-            <!-- Política de privacidad -->
-            <div class="contact-form-field contact-checkbox-wrapper">
-              <input 
-                id="privacy" 
-                name="privacy" 
-                type="checkbox" 
-                class="contact-checkbox"
-                required
-              />
-              <label for="privacy" class="contact-checkbox-label">
-                Acepto la <a href="#" class="contact-link">política de privacidad</a> y el tratamiento de mis datos.
-              </label>
-            </div>
-            
-            <!-- Botón de envío -->
-            <button 
-              type="submit" 
-              class="contact-button"
-            >
-              Enviar mensaje
-            </button>
-          </form>
-        </div>
-      </div>
-      
-      <!-- Información de contacto -->
-      <div class="contact-info-wrapper">
-        <!-- Tarjeta de contacto directo -->
-        <div class="contact-direct-card">
-          <h3>Contacto Directo</h3>
-          
-          <a href="https://wa.me/573107652282" target="_blank" class="contact-whatsapp-button">
-            <svg xmlns="http://www.w3.org/2000/svg" class="contact-button-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-            </svg>
-            Contáctanos por WhatsApp
-          </a>
-        </div>
-        
-        <!-- Tarjeta de información de contacto -->
-        <div class="contact-info-card">
-          <h3>Información de contacto</h3>
-          
-          <div class="contact-info-list">
-            <!-- Ubicación -->
-            <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div class="contact-info-content">
-                <h4>Dirección</h4>
-                <p>KM 1.5 VÍA ANTIGUA A LA VIRGEN<br>Tauramena, Casanare, Colombia</p>
-              </div>
-            </div>
-            
-            <!-- Teléfonos -->
-            <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </div>
-              <div class="contact-info-content">
-                <h4>Teléfonos</h4>
-                <p>
-                  <a href="https://wa.me/573107652282" class="contact-info-link">+57 310 765 2282</a><br>
-                  <a href="https://wa.me/573224534652" class="contact-info-link">+57 322 453 4652</a>
-                </p>
-              </div>
-            </div>
-            
-            <!-- Email -->
-            <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div class="contact-info-content">
-                <h4>Correo electrónico</h4>
-                <p>
-                  <a href="mailto:informacion@frigorinoquia.com" class="contact-info-link">informacion@frigorinoquia.com</a><br>
-                  <a href="mailto:frigorinoquiasas@gmail.com" class="contact-info-link">frigorinoquiasas@gmail.com</a><br>
-                  <a href="mailto:frigorinoquia.desarrollo@gmail.com" class="contact-info-link">frigorinoquia.desarrollo@gmail.com</a>
-                </p>
-              </div>
-            </div>
+            </li>
+          ))
+        }
+        <li>
+          <span class="icon-badge"><Icon name="mail" /></span>
+          <div>
+            <span class="channels__label">Correo</span>
+            <a href={`mailto:${business.email}`}>{business.email}</a>
           </div>
+        </li>
+        <li>
+          <span class="icon-badge"><Icon name="map-pin" /></span>
+          <div>
+            <span class="channels__label">Planta</span>
+            <a href={mapsUrl} target="_blank" rel="noopener">{a.street}, {a.locality}, {a.region}</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <form
+      id="contact-form"
+      class="form card reveal"
+      action={`https://formsubmit.co/${business.email}`}
+      method="POST"
+      novalidate
+    >
+      <input type="hidden" name="_subject" value="Nueva solicitud de cotización desde frigorinoquia.com" />
+      <input type="hidden" name="_next" value="https://frigorinoquia.com/gracias" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="form__row">
+        <div class="field">
+          <label for="f-name">Nombre o empresa</label>
+          <input id="f-name" name="nombre" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+          <p class="field__error" id="f-name-err" hidden>Escriba su nombre o el de su empresa.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Teléfono o WhatsApp</label>
+          <input
+            id="f-phone"
+            name="telefono"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+            pattern={String.raw`[0-9 +\(\)\-]{7,}`}
+            aria-describedby="f-phone-hint f-phone-err"
+          />
+          <p class="field__hint" id="f-phone-hint">Ejemplo: 310 765 2282</p>
+          <p class="field__error" id="f-phone-err" hidden>Escriba un número de al menos 7 dígitos.</p>
         </div>
       </div>
-    </div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="f-type">Usted es</label>
+          <select id="f-type" name="tipo_cliente">
+            <option>Ganadero o productor</option>
+            <option>Comercializador de ganado</option>
+            <option>Carnicería o supermercado</option>
+            <option>Distribuidor</option>
+            <option>Restaurante o institución</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-service">Servicio de interés</label>
+          <select id="f-service" name="servicio">
+            <option>Beneficio bovino</option>
+            <option>Desposte bovino</option>
+            <option>Desposte porcino</option>
+            <option>Empaque al vacío o termoencogido</option>
+            <option>Desposte por maquila</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-email">Correo electrónico <span class="field__opt">(opcional)</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-err" />
+        <p class="field__error" id="f-email-err" hidden>Revise el correo; debe tener la forma nombre@dominio.com.</p>
+      </div>
+
+      <div class="field">
+        <label for="f-msg">¿Qué necesita?</label>
+        <textarea
+          id="f-msg"
+          name="mensaje"
+          rows="4"
+          required
+          aria-describedby="f-msg-hint f-msg-err"
+        ></textarea>
+        <p class="field__hint" id="f-msg-hint">Cantidad aproximada de animales o canales, cortes y tipo de empaque.</p>
+        <p class="field__error" id="f-msg-err" hidden>Cuéntenos brevemente qué necesita.</p>
+      </div>
+
+      <div class="field field--check">
+        <input id="f-consent" name="autoriza_datos" type="checkbox" value="Sí" required aria-describedby="f-consent-err" />
+        <label for="f-consent">
+          Autorizo a {business.legalName} a usar mis datos solo para responder esta solicitud (Ley 1581 de 2012).
+        </label>
+        <p class="field__error" id="f-consent-err" hidden>Necesitamos su autorización para responderle.</p>
+      </div>
+
+      <button type="submit" class="btn btn--navy form__submit">Enviar solicitud</button>
+    </form>
   </div>
 </section>
 
 <style>
-*, *::before, *::after {
-    box-sizing: border-box;
-  }
-  
-  /* Estilos base de la sección */
-  .contact-section {
-    padding: 5rem 0;
-    background-color: #F9FAFB;
-    position: relative;
-  }
-  
-  .contact-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(to right, #1E3A8A, #3B82F6);
-  }
-  
-  .contact-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-  
-  /* Encabezado de sección */
-  .contact-header {
-    text-align: center;
-    margin-bottom: 3.5rem;
-  }
-  
-  .contact-header h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #1E3A8A;
-    margin-bottom: 1rem;
-    position: relative;
-    display: inline-block;
-  }
-  
-  .contact-header h2::after {
-    content: '';
-    position: absolute;
-    bottom: -0.75rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background-color: #F97316;
-  }
-  
-  .contact-header p {
-    max-width: 700px;
-    margin: 0 auto;
-    color: #4B5563;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    font-family: 'Merriweather', serif;
-  }
-  
-  /* Grid principal */
-  .contact-main-grid {
+  .contact {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: 1fr 1.25fr;
+    gap: var(--space-9);
+    align-items: start;
   }
-  
-  @media (min-width: 1024px) {
-    .contact-main-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
+
+  .contact__intro .lead {
+    margin-bottom: var(--space-5);
   }
-  
-  /* Wrapper del formulario */
-  .contact-form-wrapper {
-    height: 100%;
-    box-sizing: border-box;
+
+  .contact__wa {
+    margin-bottom: var(--space-6);
   }
-  
-  /* Tarjeta del formulario */
-  .contact-form-card {
-    background-color: white;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-    opacity: 0;
-    animation: contactFadeIn 0.8s ease forwards;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-  }
-  
-  .contact-form-card h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #1E3A8A;
-    margin-bottom: 1.5rem;
-    position: relative;
-  }
-  
-  .contact-form-card h3::after {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 2px;
-    background-color: #F97316;
-    margin-top: 0.5rem;
-  }
-  
-  /* Estilos del formulario */
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    flex: 1;
-  }
-  
-  .contact-form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  
-  .contact-form-row {
+
+  .channels {
+    list-style: none;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    width: 100%;
-    box-sizing: border-box;
+    gap: var(--space-4);
   }
-  
-  @media (min-width: 640px) {
-    .contact-form-row {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  
-  .contact-label {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    color: #1E293B;
-    font-size: 0.9375rem;
-  }
-  
-  .contact-input,
-  .contact-textarea,
-  .contact-select {
-    width: 100%;
-    padding: 0.75rem 0.875rem;
-    border: 1px solid #E5E7EB;
-    border-radius: 0.5rem;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9375rem;
-    color: #1F2937;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    box-sizing: border-box;
-  }
-  
-  .contact-input:focus,
-  .contact-textarea:focus,
-  .contact-select:focus {
-    outline: none;
-    border-color: #3B82F6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-  }
-  
-  .contact-textarea {
-    resize: vertical;
-    min-height: 100px;
-    flex-grow: 0;
-  }
-  
-  .contact-select {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231E293B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1.25rem;
-    padding-right: 2.5rem;
-  }
-  
-  /* Radio buttons */
-  .contact-radio-group {
+
+  .channels li {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    align-items: center;
+    gap: var(--space-4);
   }
-  
-  .contact-radio {
-    position: relative;
-    flex: 1;
-    min-width: 120px;
-  }
-  
-  .contact-radio-input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-  
-  .contact-radio-label {
+
+  .channels__label {
     display: block;
-    padding: 0.625rem 0.75rem;
-    text-align: center;
-    border: 1px solid #E5E7EB;
-    border-radius: 0.5rem;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9375rem;
-    color: #1F2937;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    width: 100%;
-    box-sizing: border-box;
+    font-size: var(--text-sm);
+    color: var(--text-subtle);
   }
-  
-  .contact-radio-input:checked + .contact-radio-label {
-    background-color: #1E3A8A;
-    color: white;
-    border-color: #1E3A8A;
-  }
-  
-  .contact-radio-label:hover {
-    border-color: #3B82F6;
-  }
-  
-  /* Checkbox */
-  .contact-checkbox-wrapper {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-  
-  .contact-checkbox {
-    appearance: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 1px solid #E5E7EB;
-    border-radius: 0.25rem;
-    background-color: white;
-    cursor: pointer;
-    position: relative;
-    margin-top: 0.125rem;
-  }
-  
-  .contact-checkbox:checked {
-    background-color: #1E3A8A;
-    border-color: #1E3A8A;
-  }
-  
-  .contact-checkbox:checked::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 0.75rem;
-    height: 0.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-  }
-  
-  .contact-checkbox-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
-    color: #4B5563;
-    cursor: pointer;
-  }
-  
-  .contact-link {
-    color: #1E3A8A;
+
+  .channels a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--text);
     text-decoration: none;
-    transition: color 0.3s ease;
+    overflow-wrap: anywhere;
   }
-  
-  .contact-link:hover {
-    color: #F97316;
+
+  .channels a:hover {
+    color: var(--navy-700);
     text-decoration: underline;
   }
-  
-  /* Botón de envío */
-  .contact-button {
-    display: block;
+
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-7);
+  }
+
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .field label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .field__opt {
+    font-weight: 400;
+    color: var(--text-subtle);
+  }
+
+  .field input:not([type='checkbox']),
+  .field select,
+  .field textarea {
     width: 100%;
-    padding: 0.875rem 1.5rem;
-    background-color: #1E3A8A;
-    color: white;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 1rem;
-    text-align: center;
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-    box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
-    margin-top: 0.5rem;
-    margin-bottom: 0;
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    font: inherit;
+    color: var(--text);
+    transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
   }
-  
-  .contact-button:hover {
-    background-color: #1E4A9A;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(30, 58, 138, 0.3);
+
+  .field select {
+    appearance: none;
+    padding-right: var(--space-8);
+    background: var(--canvas)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      right 12px center / 18px no-repeat;
   }
-  
-  /* Info wrapper */
-  .contact-info-wrapper {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    justify-content: flex-start;
-    gap: 2rem;
+
+  .field textarea {
+    resize: vertical;
+    min-height: 112px;
   }
-  
-  /* Contacto directo */
-  .contact-direct-card {
-    background: linear-gradient(135deg, #1E3A8A, #3B82F6);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    color: white;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-    position: relative;
-    overflow: hidden;
-    opacity: 0;
-    animation: contactFadeIn 0.8s ease forwards 0.2s;
-    margin-bottom: 0;
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--navy-700);
+    box-shadow: 0 0 0 3px rgba(34, 63, 126, 0.15);
   }
-  
-  .contact-direct-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
-    border-radius: 50%;
-    transform: translate(30%, -30%);
-    z-index: 0;
+
+  .field [aria-invalid='true'] {
+    border-color: #b42318 !important;
   }
-  
-  .contact-direct-card h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    position: relative;
-    z-index: 1;
+
+  .field__hint {
+    font-size: var(--text-xs);
+    color: var(--text-subtle);
   }
-  
-  .contact-direct-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    position: relative;
-    z-index: 1;
+
+  .field__error {
+    font-size: var(--text-sm);
+    color: #b42318;
   }
-  
-  .contact-whatsapp-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.875rem 1.5rem;
-    border-radius: 0.5rem;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    background-color: #25D366;
-    color: white;
-    box-shadow: 0 4px 6px rgba(37, 211, 102, 0.3);
-    position: relative;
-    z-index: 1;
+
+  .field--check {
+    grid-template-columns: 24px 1fr;
+    column-gap: var(--space-3);
+    align-items: start;
   }
-  
-  .contact-whatsapp-button:hover {
-    background-color: #20BD5C;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(37, 211, 102, 0.4);
+
+  .field--check input {
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
+    accent-color: var(--navy-700);
   }
-  
-  .contact-email-button {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-  
-  .contact-email-button:hover {
-    background-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-  }
-  
-  .contact-button-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  
-  /* Tarjeta de información */
-  .contact-info-card {
-    background-color: white;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-    opacity: 0;
-    animation: contactFadeIn 0.8s ease forwards 0.4s;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .contact-info-card h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #1E3A8A;
-    margin-bottom: 1rem;
-    position: relative;
-  }
-  
-  .contact-info-card h3::after {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 2px;
-    background-color: #F97316;
-    margin-top: 0.5rem;
-  }
-  
-  /* Información de contacto */
-  .contact-info-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    height: 100%;
-    justify-content: space-around;
-  }
-  
-  .contact-info-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  
-  .contact-info-icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    min-width: 2.5rem;
-    background-color: rgba(30, 58, 138, 0.1);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1E3A8A;
-  }
-  
-  .contact-info-icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  
-  .contact-info-content {
-    flex: 1;
-  }
-  
-  .contact-info-content h4 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: #1E293B;
-    margin-bottom: 0.5rem;
-  }
-  
-  .contact-info-content p {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9375rem;
-    color: #4B5563;
+
+  .field--check label {
+    font-weight: 400;
+    color: var(--text-muted);
     line-height: 1.5;
   }
-  
-  .contact-info-link {
-    color: #1E3A8A;
-    text-decoration: none;
-    transition: color 0.3s ease;
+
+  .field--check .field__error {
+    grid-column: 2;
   }
-  
-  .contact-info-link:hover {
-    color: #F97316;
+
+  .form__submit {
+    justify-self: start;
   }
-  
-  /* Mapa */
-  .contact-map-card {
-    border-radius: 1rem;
-    overflow: hidden;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-    height: 400px;
-    opacity: 0;
-    animation: contactFadeIn 0.8s ease forwards 0.6s;
-  }
-  
-  .contact-map {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-  }
-  
-  /* Animaciones */
-  @keyframes contactFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  /* Media queries */
-  @media (max-width: 1024px) {
-    .contact-form-card,
-    .contact-direct-card,
-    .contact-info-card {
-      padding: 1.5rem;
-    }
-    
-    .contact-main-grid {
-      gap: 1.5rem;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .contact-section {
-      padding: 4rem 0;
-    }
-    
-    .contact-header h2 {
-      font-size: 2rem;
-    }
-    
-    .contact-form-card h3,
-    .contact-direct-card h3,
-    .contact-info-card h3 {
-      font-size: 1.5rem;
-    }
-    
-    .contact-form-row {
+
+  @media (max-width: 1023px) {
+    .contact {
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: var(--space-7);
     }
   }
-  
-  @media (max-width: 640px) {
-    .contact-header h2 {
-      font-size: 1.75rem;
+
+  @media (max-width: 599px) {
+    .form {
+      padding: var(--space-5);
     }
-    
-    .contact-form-card h3,
-    .contact-direct-card h3,
-    .contact-info-card h3 {
-      font-size: 1.25rem;
+
+    .form__row {
+      grid-template-columns: 1fr;
     }
-    
-    .contact-radio-group {
-      flex-direction: column;
-    }
-    
-    .contact-info-item {
-      flex-direction: row;
-      align-items: center;
-    }
-    
-    .contact-info-icon {
-      margin-bottom: 0;
-    }
-    
-    .contact-form-card,
-    .contact-direct-card,
-    .contact-info-card {
-      padding: 1.25rem;
-    }
-    
-    .contact-info-list {
-      gap: 1.5rem;
-    }
-    
-    .contact-input,
-    .contact-textarea,
-    .contact-select {
-      padding: 0.625rem 0.75rem;
-      font-size: 0.875rem;
-    }
-    
-    .contact-form {
-      gap: 1rem;
-    }
-    
-    .contact-form-field {
-      gap: 0.375rem;
-    }
-    
-    .contact-label {
-      font-size: 0.875rem;
+
+    .form__submit,
+    .contact__wa {
+      width: 100%;
     }
   }
 </style>
+
+<script>
+  // Validación al salir del campo; el error se limpia mientras se corrige.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'input[required], input[type="email"], textarea[required]',
+    );
+
+    const show = (el: HTMLInputElement | HTMLTextAreaElement, invalid: boolean) => {
+      const err = document.getElementById(`${el.id}-err`);
+      el.setAttribute('aria-invalid', String(invalid));
+      if (err) err.hidden = !invalid;
+    };
+
+    const check = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      if (el.type !== 'checkbox') el.value = el.value.trimStart();
+      return !el.checkValidity();
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => {
+        if (el.type === 'checkbox') return;
+        if (el.value !== '' || el.required) show(el, check(el));
+      });
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') show(el, check(el));
+      });
+      el.addEventListener('change', () => {
+        if (el.type === 'checkbox') show(el, check(el));
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      let first: HTMLElement | null = null;
+      fields.forEach((el) => {
+        const invalid = check(el);
+        show(el, invalid);
+        if (invalid && !first) first = el;
+      });
+      if (first) {
+        e.preventDefault();
+        (first as HTMLElement).focus();
+      }
+    });
+  }
+</script>

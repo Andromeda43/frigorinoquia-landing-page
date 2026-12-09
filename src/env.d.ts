@@ -9,7 +9,6 @@ interface Env {
 }
 
 interface ImportMetaEnv {
-  readonly PUBLIC_GOOGLE_MAPS_API_KEY: string;
 }
 
 declare namespace App {

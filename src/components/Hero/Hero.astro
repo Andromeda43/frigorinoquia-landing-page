@@ -1,183 +1,243 @@
 ---
-// Hero.astro con estilos CSS directos
+// Hero.astro - Promesa principal, dos acciones y datos verificables.
 import { Image } from 'astro:assets';
 import heroBg from '../../assets/images/hero-bg.jpg';
+import Icon from '../Icon/Icon.astro';
+import { business } from '../../data/business';
+import { coverageStats } from '../../data/coverage';
+
+const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
+const facts = [
+  { value: business.invimaCode, label: 'Código INVIMA' },
+  { value: 'Bovino y porcino', label: 'Sala de desposte mixto' },
+  { value: '0 °C a 4 °C', label: 'Cadena de frío' },
+  { value: `${coverageStats.departments} departamentos`, label: 'Con clientes activos' },
+];
 ---
 
-<section id="inicio" style="position: relative; height: 100vh; overflow: hidden;">
-  <!-- Contenedor para el fondo (imagen) -->
-  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
-    <!-- Imagen LCP: se carga con prioridad alta y en WebP -->
+<section id="inicio" class="hero on-dark">
+  <div class="hero__media" aria-hidden="true">
     <Image
       src={heroBg}
-      alt="Vista aérea de la planta de beneficio animal Frigorinoquia en Tauramena, Casanare"
-      widths={[640, 960, 1280]}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
       sizes="100vw"
       format="webp"
       quality={70}
       loading="eager"
       fetchpriority="high"
-      style="width: 100%; height: 100%; object-fit: cover;"
+      class="hero__img"
     />
-    
-    <!-- Video de fondo (cargado con JavaScript) -->
-    <div id="video-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; opacity: 0; transition: opacity 0.5s ease-in-out;"></div>
-    
-    <!-- Overlay con gradiente -->
-    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 20; background: linear-gradient(to right, rgba(30, 58, 138, 0.6), rgba(17, 24, 39, 0.5));"></div>
+    <div id="hero-video" class="hero__video"></div>
+    <div class="hero__shade"></div>
   </div>
-  
-  <!-- Contenido del Hero -->
-  <div style="position: relative; height: 100%; z-index: 30; display: flex; align-items: center; justify-content: center; color: white; text-align: center;">
-    <div style="max-width: 80rem; padding: 0 1rem;">
-      <h1 style="font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2);" class="reveal-from-bottom">
-        Calidad certificada para la industria cárnica del Casanare
-      </h1>
-      <p style="font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 2rem; opacity: 0.9; text-shadow: 0 1px 2px rgba(0,0,0,0.1);" class="reveal-from-bottom">
-        Planta de beneficio bovino y sala de desposte mixto · INVIMA 266BDM
-      </p>
-      <div style="display: flex; flex-direction: column; gap: 1rem; justify-content: center; margin-bottom: 1rem;" class="reveal-from-bottom">
-        <div style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
-          <a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.25rem; background-color: #1E3A8A; color: white; font-family: 'Montserrat', sans-serif; font-weight: 500; text-decoration: none; transition: background-color 0.3s;">Contáctanos</a>
-          <a href="#nosotros" style="display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.25rem; background-color: transparent; border: 2px solid white; color: white; font-family: 'Montserrat', sans-serif; font-weight: 500; text-decoration: none; transition: background-color 0.3s;">Conócenos</a>
-        </div>
-      </div>
+
+  <div class="container hero__content">
+    <p class="hero__eyebrow">Tauramena, Casanare · INVIMA {business.invimaCode}</p>
+    <h1 class="hero__title">Beneficio bovino y desposte con trazabilidad del animal al corte</h1>
+    <p class="hero__lead">
+      Planta de beneficio y sala de desposte mixto autorizada bajo el Decreto 1500 de 2007. Recibimos su ganado o sus
+      canales y le entregamos canales o cortes empacados al vacío, con su lote y sus certificados.
+    </p>
+    <div class="hero__actions">
+      <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Cotizar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn btn--ghost-dark">Ver servicios</a>
     </div>
   </div>
-  
-  <!-- Flecha hacia abajo animada -->
-  <div style="position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 30;">
-    <a href="#nosotros" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; animation: bounce 2s infinite;">
-      <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;">Ir a la sección Nosotros</span>
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-      </svg>
-    </a>
+
+  <div class="hero__facts">
+    <dl class="container hero__facts-grid">
+      {
+        facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>
 
 <style>
-  @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(-10px);
-    }
-    60% {
-      transform: translateY(-5px);
-    }
+  .hero {
+    position: relative;
+    color: var(--on-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: min(88vh, 820px);
+    overflow: hidden;
+    background: var(--navy-950);
   }
-  
-  .reveal-from-bottom {
+
+  .hero__media,
+  .hero__shade,
+  .hero__video {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__media :global(.hero__img),
+  .hero__video :global(video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__video {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition: opacity var(--dur-slow) var(--ease-out);
   }
-  
-  .reveal-from-bottom.is-revealed {
+
+  .hero__video.is-ready {
     opacity: 1;
-    transform: translateY(0);
   }
-  
-  @media (min-width: 640px) {
-    #inicio div > div > div {
-      flex-direction: row !important;
+
+  .hero__shade {
+    background: linear-gradient(90deg, rgba(11, 23, 51, 0.92) 0%, rgba(11, 23, 51, 0.78) 45%, rgba(11, 23, 51, 0.35) 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--space-10) var(--space-9);
+  }
+
+  .hero__eyebrow {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber-500);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__title {
+    font-size: var(--text-5xl);
+    line-height: 1.1;
+    max-width: 18ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero__lead {
+    font-size: var(--text-lg);
+    color: var(--on-dark-muted);
+    max-width: 58ch;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero__facts {
+    position: relative;
+    border-top: 1px solid var(--border-dark);
+    background: rgba(11, 23, 51, 0.88);
+  }
+
+  .hero__facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero__facts-grid div {
+    padding: var(--space-5) var(--space-5) var(--space-5) 0;
+  }
+
+  .hero__facts-grid div + div {
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--border-dark);
+  }
+
+  .hero__facts dt {
+    font-size: var(--text-sm);
+    color: var(--on-dark-muted);
+  }
+
+  .hero__facts dd {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--on-dark);
+  }
+
+  @media (max-width: 899px) {
+    .hero__facts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero__facts-grid div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hero__facts-grid div:nth-child(n + 3) {
+      border-top: 1px solid var(--border-dark);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero__shade {
+      background: rgba(11, 23, 51, 0.82);
+    }
+
+    .hero__content {
+      padding-block: var(--space-9) var(--space-8);
+    }
+
+    .hero__actions .btn {
+      width: 100%;
+    }
+
+    .hero__facts dd {
+      font-size: var(--text-base);
+    }
+
+    .hero__facts-grid div,
+    .hero__facts-grid div + div {
+      padding-block: var(--space-4);
     }
   }
 </style>
 
 <script>
-  // Función para detectar si es un dispositivo móvil o conexión lenta
-  function isSlowConnection() {
-    const connection = typeof navigator !== 'undefined' && 
-                   ('connection' in navigator || 
-                    'mozConnection' in navigator || 
-                    'webkitConnection' in navigator)
-  ? (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection
-  : null;
-
-  return connection &&
-    (connection.effectiveType === 'slow-2g' ||
-     connection.effectiveType === '2g' ||
-     connection.effectiveType === '3g' ||
-     connection.saveData === true);
-}
-  
-  // Función para cargar video optimizado
-  function loadBackgroundVideo() {
-    const videoContainer = document.getElementById('video-container');
-    if (!videoContainer) return;
-    
-    // No cargar video en móviles o conexiones lentas
-    if (isSlowConnection()) {
-      console.log('Slow connection detected, skipping video loading');
+  // El video aéreo se carga solo en pantallas grandes, sin ahorro de datos
+  // y sin preferencia de movimiento reducido. La foto queda como respaldo.
+  function loadVideo() {
+    const box = document.getElementById('hero-video');
+    if (!box) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (
+      window.innerWidth < 768 ||
+      conn?.saveData ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       return;
     }
-    
-    // Crear elemento de video
     const video = document.createElement('video');
-    video.autoplay = true;
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.style.width = '100%';
-    video.style.height = '100%';
-    video.style.objectFit = 'cover';
-    
-    // Optimizar para WebM primero, con fallback a MP4
-    const webmSource = document.createElement('source');
-    webmSource.src = '/videos/planta-aereo.webm';
-    webmSource.type = 'video/webm';
-    
-    const mp4Source = document.createElement('source');
-    mp4Source.src = '/videos/planta-aereo.mp4';
-    mp4Source.type = 'video/mp4';
-    
-    // Eventos para manejar la carga y errores
-    video.addEventListener('loadeddata', () => {
-      console.log('Video loaded successfully');
-      // Mostrar el video con una transición suave cuando esté listo
-      videoContainer.style.opacity = '1';
-    });
-    
-    video.addEventListener('error', (e) => {
-      console.warn('Error al cargar el video de fondo, usando imagen de fondo', e);
-    });
-    
-    // Añadir fuentes al video
-    video.appendChild(webmSource);
-    video.appendChild(mp4Source);
-    
-    // Añadir video al contenedor
-    videoContainer.appendChild(video);
-  }
-  
-  // Cargar el video cuando la ventana haya cargado
-  window.addEventListener('load', loadBackgroundVideo);
-  
-  // Función para animar elementos al hacer scroll
-  function initRevealOnScroll() {
-    const revealElements = document.querySelectorAll('.reveal-from-bottom');
-    
-    function checkReveal() {
-      revealElements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-        
-        if (elementTop < windowHeight - 100) {
-          element.classList.add('is-revealed');
-        }
-      });
+    Object.assign(video, { autoplay: true, loop: true, muted: true, playsInline: true });
+    video.setAttribute('aria-hidden', 'true');
+    for (const [src, type] of [
+      ['/videos/planta-aereo.webm', 'video/webm'],
+      ['/videos/planta-aereo.mp4', 'video/mp4'],
+    ]) {
+      const s = document.createElement('source');
+      s.src = src;
+      s.type = type;
+      video.appendChild(s);
     }
-    
-    // Comprobar al cargar la página
-    checkReveal();
-    
-    // Comprobar al hacer scroll
-    window.addEventListener('scroll', checkReveal);
+    video.addEventListener('loadeddata', () => box.classList.add('is-ready'), { once: true });
+    box.appendChild(video);
   }
-  
-  // Iniciar animaciones al cargar
-  document.addEventListener('DOMContentLoaded', initRevealOnScroll);
+
+  if (document.readyState === 'complete') loadVideo();
+  else window.addEventListener('load', loadVideo, { once: true });
 </script>

@@ -1,501 +1,234 @@
 ---
-// Navbar.astro - Componente de navegación con responsividad mejorada
+// Navbar.astro - Navegación principal. En móvil se colapsa en un menú.
+import Icon from '../Icon/Icon.astro';
+import { business } from '../../data/business';
+
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const links = [
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/desposte', label: 'Desposte' },
+  { href: '/#trazabilidad', label: 'Trazabilidad' },
+  { href: '/#cobertura', label: 'Cobertura' },
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/#preguntas', label: 'Preguntas' },
+];
+const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
 ---
 
-<header class="header">
-    <div class="container">
-      <a href="/" class="logo">
-        <img src="/images/logo.svg" alt="Frigorinoquia" />
-      </a>
-      
-      <nav class="desktop-nav">
-        <a href="/#inicio" class="nav-link">Inicio</a>
-        <a href="/#nosotros" class="nav-link">Nosotros</a>
-        <a href="/#servicios" class="nav-link">Servicios</a>
-        <a href="/#impacto" class="nav-link">Impacto</a>
-        <a href="/#normativa" class="nav-link">Normativa</a>
-        <a href="/desposte" class="nav-link">Desposte</a>
-        <a href="/#contacto" class="nav-link cta">Contacto</a>
-      </nav>
-      
-      <button id="mobile-menu-button" class="menu-button" aria-label="Abrir menú" aria-expanded="false">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="/" class="nav__logo" aria-label="Frigorinoquia, ir al inicio">
+      <img src="/images/logo.svg" alt="Frigorinoquia" width="150" height="51" />
+    </a>
+
+    <nav class="nav__links" aria-label="Principal">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav__actions">
+      <a href="/#contacto" class="btn btn--navy nav__cta">Solicitar cotización</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+        <span class="nav__icon-open"><Icon name="menu" /></span>
+        <span class="nav__icon-close"><Icon name="close" /></span>
       </button>
-      
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="mobile-menu">
-        <div class="mobile-menu-container">
-          <a href="/#inicio" class="mobile-nav-link">Inicio</a>
-          <a href="/#nosotros" class="mobile-nav-link">Nosotros</a>
-          <a href="/#servicios" class="mobile-nav-link">Servicios</a>
-          <a href="/#impacto" class="mobile-nav-link">Impacto Regional</a>
-          <a href="/#normativa" class="mobile-nav-link">Normativa</a>
-          <a href="/desposte" class="mobile-nav-link">Sala de Desposte</a>
-          <a href="/#contacto" class="mobile-nav-link mobile-cta">Contacto</a>
-        </div>
-      </div>
     </div>
-  </header>
-  
-  <style>
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background-color: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      z-index: 50;
-      transition: all 0.3s ease;
-      padding: 1rem 0;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-    }
-    
-    .header.scrolled {
-      padding: 0.5rem 0;
-      background-color: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-    
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      box-sizing: border-box;
-    }
-    
-    .logo {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      z-index: 60;
-      margin-right: 1rem; /* Espacio entre logo y navegación */
-    }
-    
-    .logo img {
-      height: 45px;
-      width: auto;
-      transition: height 0.3s ease;
-    }
-    
-    .header.scrolled .logo img {
-      height: 40px;
-    }
-    
-    /* Navegación de escritorio */
-    .desktop-nav {
-      display: none;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 0.75rem;
-    }
-    
-    .nav-link {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: 0.95rem;
-      color: #1F2937;
-      text-decoration: none;
-      position: relative;
-      transition: color 0.3s ease;
-      padding: 0.5rem 0.5rem;
-      white-space: nowrap;
-    }
-    
-    /* Animación de subrayado para links de navegación */
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: 0;
-      left: 0;
-      background-color: #1E3A8A;
-      transition: width 0.3s ease;
-    }
-    
-    .nav-link:hover {
-      color: #1E3A8A;
-    }
-    
-    .nav-link:hover::after {
-      width: 100%;
-    }
-    
-    .nav-link.active {
-      color: #1E3A8A;
-    }
-    
-    .nav-link.active::after {
-      width: 100%;
-    }
-    
-    /* Estilo especial para el enlace CTA */
-    .cta {
-      background-color: #1E3A8A;
-      color: white !important;
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.25rem;
-      transition: background-color 0.3s ease, transform 0.2s ease;
-    }
-    
-    .cta:hover {
-      background-color: #2563EB;
-      transform: translateY(-2px);
-    }
-    
-    .cta::after {
-      display: none;
-    }
-    
-    /* Botón del menú móvil */
-    .menu-button {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 20px;
-      padding: 0;
-      z-index: 60;
-      position: relative;
-      margin-left: auto; /* Asegura que esté en el extremo derecho */
-    }
-    
-    .bar {
-      display: block;
-      width: 25px;
-      height: 3px;
-      background-color: #1F2937;
-      border-radius: 3px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    
-    .menu-button.active .bar:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
-    }
-    
-    .menu-button.active .bar:nth-child(2) {
-      opacity: 0;
-    }
-    
-    .menu-button.active .bar:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
-    }
-    
-    /* Menú móvil */
-    .mobile-menu {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background-color: white;
-      z-index: 40;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px);
-      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
-      border-radius: 0 0 0.5rem 0.5rem;
-      overflow: hidden;
-      width: 100%;
-      box-sizing: border-box;
+  </div>
+
+  <div class="nav__menu" id="nav-menu" hidden>
+    <nav aria-label="Principal (móvil)">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="nav__menu-actions">
+      <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Escribir por WhatsApp
+      </a>
+      <a href="/#contacto" class="btn btn--ghost">Solicitar cotización</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    max-width: var(--vp-wide);
+    height: var(--header-h);
+    margin-inline: auto;
+    padding-inline: var(--space-5);
+  }
+
+  .nav__logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+
+  .nav__logo img {
+    width: 132px;
+    height: auto;
+  }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-inline: auto;
+  }
+
+  .nav__links a,
+  .nav__menu nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+  }
+
+  .nav__links a:hover {
+    color: var(--navy-700);
+    background: var(--navy-50);
+  }
+
+  .nav__links a[aria-current='page'] {
+    color: var(--navy-700);
+    font-weight: 600;
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .nav__cta {
+    min-height: 44px;
+    font-size: var(--text-sm);
+    padding-inline: var(--space-4);
+  }
+
+  .nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .nav__icon-close,
+  .nav__toggle[aria-expanded='true'] .nav__icon-open {
+    display: none;
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__icon-close {
+    display: flex;
+  }
+
+  .nav__icon-open {
+    display: flex;
+  }
+
+  .nav__menu {
+    border-top: 1px solid var(--border);
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    background: var(--canvas);
+  }
+
+  .nav__menu nav {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .nav__menu nav a {
+    font-size: var(--text-base);
+    color: var(--text);
+  }
+
+  .nav__menu-actions {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 1023px) {
+    .nav__links {
       display: none;
     }
-    
-    .mobile-menu.active {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      display: block;
-    }
-    
-    .mobile-menu-container {
-      padding: 1rem;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      box-sizing: border-box;
-    }
-    
-    .mobile-nav-link {
-      display: block;
-      padding: 0.75rem 0.5rem;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      color: #1F2937;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      transition: all 0.3s ease;
-    }
-    
-    .mobile-nav-link:hover {
-      color: #1E3A8A;
-      background-color: rgba(30, 58, 138, 0.05);
-      padding-left: 1rem;
-    }
-    
-    .mobile-nav-link.active {
-      color: #1E3A8A;
-      background-color: rgba(30, 58, 138, 0.05);
-      border-left: 3px solid #1E3A8A;
-      padding-left: 1rem;
-    }
-    
-    .mobile-cta {
-      margin-top: 0.5rem;
-      background-color: #1E3A8A;
-      color: white !important;
-      padding: 0.75rem 1rem;
-      display: block;
-      border-radius: 0.25rem;
-      border-bottom: none;
-      text-align: center;
-    }
-    
-    .mobile-cta:hover {
-      background-color: #2563EB;
-      padding-left: 1rem;
-    }
-    
-    /* Breakpoints responsivos */
-    /* Extra pequeño (móviles) */
-    @media (max-width: 639px) {
-      .logo img {
-        height: 40px;
-      }
-      
-      .container {
-        padding: 0 0.75rem;
-      }
-    }
-    
-    /* Pequeño (tablets pequeñas) */
-    @media (min-width: 640px) and (max-width: 767px) {
-      .logo img {
-        height: 42px;
-      }
-    }
-    
-    /* Medio (tablets) */
-    @media (min-width: 768px) and (max-width: 1023px) {
-      .desktop-nav {
-        display: flex;
-      }
-      
-      .nav-link {
-        font-size: 0.85rem;
-        padding: 0.4rem;
-        margin-left: 0.5rem;
-      }
-      
-      .cta {
-        padding: 0.4rem 0.6rem;
-      }
-      
-      .menu-button {
-        display: none;
-      }
-      
-      .mobile-menu {
-        display: none;
-      }
-    }
-    
-    /* Grande (desktop) */
-    @media (min-width: 1024px) {
-      .desktop-nav {
-        display: flex;
-      }
-      
-      .nav-link {
-        margin-left: 1.5rem;
-        font-size: 0.95rem;
-      }
-      
-      .menu-button {
-        display: none;
-      }
-      
-      .mobile-menu {
-        display: none;
-      }
-    }
-    
-    /* Muy grande (pantallas grandes) */
-    @media (min-width: 1280px) {
-      .nav-link {
-        margin-left: 2rem;
-        font-size: 1rem;
-      }
-      
-      .container {
-        padding: 0 2rem;
-      }
-    }
-    
-    /* Animación de entrada para links de navegación en escritorio */
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .nav-link {
-      animation: fadeInDown 0.5s ease forwards;
-      opacity: 0;
-    }
-    
-    .nav-link:nth-child(1) { animation-delay: 0.1s; }
-    .nav-link:nth-child(2) { animation-delay: 0.2s; }
-    .nav-link:nth-child(3) { animation-delay: 0.3s; }
-    .nav-link:nth-child(4) { animation-delay: 0.4s; }
-    .nav-link:nth-child(5) { animation-delay: 0.5s; }
-    .nav-link:nth-child(6) { animation-delay: 0.6s; }
-  </style>
-  
-  <script>
-    // Función que se ejecutará cuando el DOM esté listo
-    document.addEventListener('DOMContentLoaded', function() {
-      // Referencias a elementos DOM con comprobaciones de nulo
-      const header = document.querySelector('.header');
-      const mobileMenuButton = document.getElementById('mobile-menu-button');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-      
-      // Función para manejar el scroll y colapsar el header
-      function handleScroll() {
-        if (header && window.scrollY > 50) {
-          header.classList.add('scrolled');
-        } else if (header) {
-          header.classList.remove('scrolled');
-        }
-      }
-      
-      // Función para determinar qué sección está activa durante el scroll
-      function highlightNavOnScroll() {
-        const scrollPosition = window.scrollY + 100;
-        
-        document.querySelectorAll('section[id]').forEach(section => {
-          const sectionEl = section as HTMLElement;
-          const sectionTop = sectionEl.offsetTop;
-          const sectionHeight = sectionEl.offsetHeight;
-          const sectionId = section.getAttribute('id');
-          
-          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
-              link.classList.remove('active');
-              if (link.getAttribute('href') === `/#${sectionId}`) {
-                link.classList.add('active');
-              }
-            });
-          }
-        });
-      }
-      
-      // Toggle para el menú móvil
-      if (mobileMenuButton && mobileMenu) {
-        mobileMenuButton.addEventListener('click', () => {
-          const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-          mobileMenuButton.setAttribute('aria-expanded', (!isExpanded).toString());
-          mobileMenuButton.classList.toggle('active');
-          mobileMenu.classList.toggle('active');
-          
-          // Actualizar explícitamente la visibilidad del menú
-          if (mobileMenu.classList.contains('active')) {
-            mobileMenu.style.display = 'block';
-            mobileMenu.style.visibility = 'visible';
-            mobileMenu.style.opacity = '1';
-            mobileMenu.style.transform = 'translateY(0)';
-          } else {
-            setTimeout(() => {
-              mobileMenu.style.display = 'none';
-            }, 300); // Esperar a que termine la transición
-            mobileMenu.style.visibility = 'hidden';
-            mobileMenu.style.opacity = '0';
-            mobileMenu.style.transform = 'translateY(-10px)';
-          }
-          
-          document.body.classList.toggle('no-scroll');
-        });
-      }
-      
-      // Cerrar menú móvil al hacer clic en un enlace
-      navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          if (mobileMenuButton) {
-            mobileMenuButton.classList.remove('active');
-            mobileMenuButton.setAttribute('aria-expanded', 'false');
-          }
-          if (mobileMenu) {
-            mobileMenu.classList.remove('active');
-            setTimeout(() => {
-              mobileMenu.style.display = 'none';
-            }, 300);
-            mobileMenu.style.visibility = 'hidden';
-            mobileMenu.style.opacity = '0';
-            mobileMenu.style.transform = 'translateY(-10px)';
-          }
-          document.body.classList.remove('no-scroll');
-        });
-      });
-      
-      // Event listeners para scroll
-      window.addEventListener('scroll', handleScroll);
-      window.addEventListener('scroll', highlightNavOnScroll);
-      
-      // Inicializar el estado del menú y otros estados
-      if (mobileMenu) {
-        mobileMenu.style.display = 'none';
-      }
-      handleScroll();
 
-      if (window.location.pathname.startsWith('/desposte')) {
-        document.querySelectorAll('a[href="/desposte"]').forEach(link => {
-          link.classList.add('active');
-          link.setAttribute('aria-current', 'page');
-        });
-      }
-      
-      // Añadir manejo para los enlaces del nav
-      // Enlaces "/#seccion": en la portada hacen scroll suave; en otras páginas
-      // (p. ej. /desposte) navegan normalmente a la portada.
-      document.querySelectorAll('a[href^="/#"]').forEach(anchor => {
-        // Usar función de flecha para evitar problemas con 'this'
-        anchor.addEventListener('click', (e: Event) => {
-          const element = e.currentTarget as HTMLAnchorElement;
-          const targetId = element.getAttribute('href')?.slice(1);
-          if (!targetId) return;
+    .nav__toggle {
+      display: inline-flex;
+    }
 
-          const targetElement = document.querySelector(targetId);
+    .nav__actions {
+      margin-left: auto;
+    }
+  }
 
-          if (targetElement) {
-            e.preventDefault();
-            const headerEl = header as HTMLElement;
-            const headerHeight = headerEl ? headerEl.offsetHeight : 0;
-            const targetEl = targetElement as HTMLElement;
-            const targetPosition = targetEl.offsetTop - headerHeight;
-            
-            window.scrollTo({
-              top: targetPosition,
-              behavior: 'smooth'
-            });
-          }
-        });
-      });
-    });
-  </script>
+  @media (max-width: 767px) {
+    .nav__inner {
+      padding-inline: var(--space-4);
+    }
+
+    .nav__cta {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav__menu {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav__toggle');
+  const menu = document.getElementById('nav-menu');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
