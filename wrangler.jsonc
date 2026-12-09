@@ -20,10 +20,15 @@
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "frigorinoquia-media" }
   ],
-  "observability": { "enabled": true }
-  // Dominio propio: descomenta cuando el dominio esté en tu cuenta de Cloudflare.
-  // "routes": [
-  //   { "pattern": "frigorinoquia.com", "custom_domain": true },
-  //   { "pattern": "www.frigorinoquia.com", "custom_domain": true }
-  // ]
+  // Sin *.workers.dev: evita contenido duplicado frente a frigorinoquia.com.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Dominios propios. Cloudflare crea los registros DNS y certificados.
+  // www → frigorinoquia.com se redirige (301) con una Redirect Rule de la zona,
+  // porque los assets estáticos se sirven antes de ejecutar el Worker.
+  "routes": [
+    { "pattern": "frigorinoquia.com", "custom_domain": true },
+    { "pattern": "www.frigorinoquia.com", "custom_domain": true }
+  ]
 }

@@ -1,5 +1,21 @@
 ---
 // Services.astro - Componente mejorado de servicios
+import { Image } from 'astro:assets';
+import recepcion from '../../assets/images/services/recepcion.jpg';
+import corrales from '../../assets/images/services/corrales.jpg';
+import sacrificio from '../../assets/images/services/sacrificio.jpg';
+import cuartosFrios from '../../assets/images/services/cuartos-frios.jpg';
+import despacho from '../../assets/images/services/despacho.jpg';
+
+// Imágenes optimizadas en el build (WebP, varios tamaños, carga diferida).
+const imgProps = {
+  widths: [400, 800],
+  sizes: '(max-width: 768px) 100vw, 400px',
+  format: 'webp',
+  quality: 75,
+  loading: 'lazy',
+  decoding: 'async',
+} as const;
 ---
 
 <section id="servicios" class="services-section">
@@ -13,7 +29,7 @@
         <!-- Servicio 1: Recepción y Codificación -->
         <div class="service-card">
           <div class="service-image">
-            <img src="/images/services/recepcion.jpg" alt="Servicio de Recepción y Codificación" />
+            <Image src={recepcion} alt="Recepción y codificación de ganado bovino en Frigorinoquia, Tauramena" {...imgProps} />
             <div class="service-overlay"></div>
           </div>
           
@@ -37,7 +53,7 @@
         <!-- Servicio 2: Corrales -->
         <div class="service-card">
           <div class="service-image">
-            <img src="/images/services/corrales.jpg" alt="Servicio de Corrales" />
+            <Image src={corrales} alt="Corrales de reposo para ganado en la planta de beneficio Frigorinoquia" {...imgProps} />
             <div class="service-overlay"></div>
           </div>
           
@@ -61,7 +77,7 @@
         <!-- Servicio 3: Sacrificio -->
         <div class="service-card">
           <div class="service-image">
-            <img src="/images/services/sacrificio.jpg" alt="Servicio de Sacrificio" />
+            <Image src={sacrificio} alt="Línea de beneficio animal bajo Decreto 1500 en Frigorinoquia" {...imgProps} />
             <div class="service-overlay"></div>
           </div>
           
@@ -85,7 +101,7 @@
         <!-- Servicio 4: Cuartos Fríos -->
         <div class="service-card">
           <div class="service-image">
-            <img src="/images/services/cuartos-frios.jpg" alt="Servicio de Cuartos Fríos" />
+            <Image src={cuartosFrios} alt="Cuartos fríos para conservación de canales en Frigorinoquia" {...imgProps} />
             <div class="service-overlay"></div>
           </div>
           
@@ -109,7 +125,7 @@
         <!-- Servicio 5: Despacho -->
         <div class="service-card">
           <div class="service-image">
-            <img src="/images/services/despacho.jpg" alt="Servicio de Despacho" />
+            <Image src={despacho} alt="Despacho refrigerado de carne en canal desde Frigorinoquia" {...imgProps} />
             <div class="service-overlay"></div>
           </div>
           
