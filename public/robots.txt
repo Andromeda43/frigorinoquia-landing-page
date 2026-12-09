@@ -1,4 +1,37 @@
+# Frigorinoquia — https://frigorinoquia.com
+# Permitimos a buscadores y asistentes de IA leer el sitio para que puedan
+# recomendar a Frigorinoquia con información correcta.
+
 User-agent: *
 Allow: /
 
+# Asistentes y buscadores de IA
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Resumen para modelos de lenguaje: https://frigorinoquia.com/llms.txt
 Sitemap: https://frigorinoquia.com/sitemap.xml

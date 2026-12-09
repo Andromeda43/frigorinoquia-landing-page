@@ -6,6 +6,7 @@ import corrales from '../../assets/images/services/corrales.jpg';
 import sacrificio from '../../assets/images/services/sacrificio.jpg';
 import cuartosFrios from '../../assets/images/services/cuartos-frios.jpg';
 import despacho from '../../assets/images/services/despacho.jpg';
+import empaqueVacio from '../../assets/images/desposte/empaque-al-vacio.jpg';
 
 // Imágenes optimizadas en el build (WebP, varios tamaños, carga diferida).
 const imgProps = {
@@ -22,7 +23,7 @@ const imgProps = {
     <div class="container">
       <div class="section-header">
         <h2>Nuestros Servicios</h2>
-        <p>Ofrecemos servicios especializados con los más altos estándares de calidad para cada etapa del proceso.</p>
+        <p>Del animal en pie al corte empacado: beneficio bovino y sala de desposte mixto autorizada por el INVIMA (266BDM), con trazabilidad en cada etapa.</p>
       </div>
       
       <div class="services-grid">
@@ -146,6 +147,30 @@ const imgProps = {
           </div>
         </div>
         
+        <!-- Sala de Desposte -->
+        <div class="service-card service-card-featured">
+          <div class="service-image">
+            <Image src={empaqueVacio} alt="Corte de res empacado al vacío y etiquetado con lote de desposte en Frigorinoquia" {...imgProps} />
+            <div class="service-overlay"></div>
+          </div>
+
+          <div class="service-content">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <h3>Sala de Desposte Mixto</h3>
+            <p>Despiece de canales bovinas y porcinas con empaque al vacío, termoencogido o a granel, etiquetado por lote y listo para su punto de venta.</p>
+            <ul class="service-features">
+              <li>Cortes según la ficha técnica de cada cliente</li>
+              <li>Empaque al vacío y termoencogido</li>
+              <li>Certificado de rendimiento por lote</li>
+            </ul>
+            <a href="/desposte" class="service-link">Conoce la sala de desposte →</a>
+          </div>
+        </div>
+
         <!-- Servicios Personalizados -->
         <div class="service-card service-cta">
           <div class="service-cta-content">
@@ -156,7 +181,7 @@ const imgProps = {
             </div>
             <h3>Servicios Personalizados</h3>
             <p>Adaptamos nuestros servicios a las necesidades específicas de cada cliente. Contáctenos para conocer cómo podemos apoyar su negocio.</p>
-            <a href="#contacto" class="service-button">Contáctanos</a>
+            <a href="/#contacto" class="service-button">Contáctanos</a>
           </div>
         </div>
       </div>
@@ -225,6 +250,26 @@ const imgProps = {
       line-height: 1.6;
     }
     
+    .service-link {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: #BE123C;
+      text-decoration: none;
+    }
+
+    .service-link:hover,
+    .service-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .service-card-featured {
+      outline: 2px solid #BE123C;
+      outline-offset: -2px;
+    }
+
     /* Grid de servicios */
     .services-grid {
       display: grid;

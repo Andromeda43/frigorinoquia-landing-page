@@ -9,6 +9,9 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   site: 'https://frigorinoquia.com',
   output: 'static',
+  // URLs sin barra final (/desposte), igual que el canonical y el sitemap.
+  trailingSlash: 'never',
+  build: { format: 'file' },
   adapter: cloudflare({
     // sharp no corre en Workers: las imágenes se optimizan durante el build.
     imageService: 'compile',

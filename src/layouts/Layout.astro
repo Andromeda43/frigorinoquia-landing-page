@@ -9,16 +9,18 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
-  structuredData?: boolean;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
 }
 
 // Valores por defecto para las props
 const {
   noindex = false,
-  structuredData = false,
+  ogImage,
+  jsonLd,
 
   title = "Frigorinoquia - Calidad certificada para la industria cárnica", 
-  description = "Planta de beneficio animal en Tauramena, Casanare, autorizada por el INVIMA (266B) bajo el Decreto 1500. Recepción, corrales, sacrificio, cuartos fríos y despacho."
+  description = "Planta de beneficio bovino y sala de desposte mixto en Tauramena, Casanare. INVIMA 266BDM. Desposte, empaque al vacío y termoencogido con trazabilidad completa."
 } = Astro.props;
 ---
 
@@ -28,7 +30,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <SEO title={title} description={description} noindex={noindex} structuredData={structuredData} />
+    <SEO title={title} description={description} noindex={noindex} ogImage={ogImage} jsonLd={jsonLd} />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

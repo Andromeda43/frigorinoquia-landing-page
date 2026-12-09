@@ -1,77 +1,122 @@
 ---
-// SEO.astro - Metadatos para buscadores y redes sociales.
+// SEO.astro - Metadatos para buscadores, redes sociales y agentes de IA.
 // Se usa en el <head> de Layout y SimpleLayout.
-import { business, SITE_NAME } from '../../data/business';
+import { business, beneficioServices, desposteServices, SITE_NAME, SITE_URL } from '../../data/business';
 
 interface Props {
   title: string;
   description: string;
   /** Páginas que no deben aparecer en Google (404, gracias). */
   noindex?: boolean;
-  /** Añade los datos estructurados de la empresa (solo en la portada). */
-  structuredData?: boolean;
+  /** Ruta de la imagen para compartir (dentro de /public). */
+  ogImage?: string;
+  /** Nodos schema.org adicionales propios de la página (Service, FAQPage, BreadcrumbList…). */
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false, structuredData = false } = Astro.props;
+const { title, description, noindex = false, ogImage = '/images/og-image.jpg', jsonLd = [] } = Astro.props;
 
-// Siempre https://frigorinoquia.com, aunque se entre por www o workers.dev.
-const site = Astro.site ?? new URL(business.url);
-const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL('/images/og-image.jpg', site).href;
+// Siempre https://frigorinoquia.com, aunque se entre por www.
+const site = Astro.site ?? new URL(SITE_URL);
+// build.format 'file' genera /desposte.html, pero la URL pública es /desposte.
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
+const canonical = new URL(path, site).href;
+const ogImageUrl = new URL(ogImage, site).href;
+const orgId = `${SITE_URL}/#empresa`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'LocalBusiness',
-      '@id': `${business.url}#empresa`,
-      name: SITE_NAME,
-      legalName: business.legalName,
-      description: business.description,
-      url: business.url,
-      logo: new URL('/images/logo.svg', site).href,
-      image: ogImage,
-      telephone: business.phones[0],
-      email: business.email,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: business.address.street,
-        addressLocality: business.address.locality,
-        addressRegion: business.address.region,
-        addressCountry: business.address.country,
-      },
-      areaServed: { '@type': 'Country', name: 'Colombia' },
-      openingHoursSpecification: business.openingHours.map((h) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: h.days,
-        opens: h.opens,
-        closes: h.closes,
-      })),
-      contactPoint: business.phones.map((telephone) => ({
-        '@type': 'ContactPoint',
-        telephone,
-        contactType: 'customer service',
-        areaServed: 'CO',
-        availableLanguage: 'Spanish',
-      })),
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Servicios de beneficio animal',
-        itemListElement: business.services.map((name) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name },
-        })),
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${business.url}#sitio`,
-      url: business.url,
-      name: SITE_NAME,
-      inLanguage: 'es-CO',
-      publisher: { '@id': `${business.url}#empresa` },
-    },
+const allServices = [...beneficioServices, ...desposteServices];
+
+const organization = {
+  '@type': 'LocalBusiness',
+  '@id': orgId,
+  name: SITE_NAME,
+  legalName: business.legalName,
+  taxID: business.taxId,
+  description: business.description,
+  slogan: 'Calidad certificada y trazabilidad completa, del animal al corte',
+  url: business.url,
+  logo: new URL('/images/logo.svg', site).href,
+  image: new URL('/images/og-image.jpg', site).href,
+  telephone: business.phones[0],
+  email: business.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    addressCountry: business.address.country,
+  },
+  areaServed: [
+    { '@type': 'State', name: 'Casanare' },
+    { '@type': 'Country', name: 'Colombia' },
   ],
+  knowsAbout: [
+    'Beneficio bovino',
+    'Desposte bovino',
+    'Desposte porcino',
+    'Empaque al vacío',
+    'Empaque termoencogido',
+    'Trazabilidad cárnica',
+    'Decreto 1500 de 2007',
+    'Cadena de frío',
+  ],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Autorización sanitaria',
+    name: `Autorización sanitaria INVIMA ${business.invimaCode} — ${business.plantType}`,
+    recognizedBy: {
+      '@type': 'GovernmentOrganization',
+      name: 'INVIMA - Instituto Nacional de Vigilancia de Medicamentos y Alimentos',
+      url: 'https://www.invima.gov.co/',
+    },
+  },
+  openingHoursSpecification: business.openingHours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  contactPoint: business.phones.map((telephone) => ({
+    '@type': 'ContactPoint',
+    telephone,
+    contactType: 'sales',
+    areaServed: 'CO',
+    availableLanguage: 'Spanish',
+  })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de beneficio y desposte',
+    itemListElement: allServices.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, description: s.description, provider: { '@id': orgId } },
+    })),
+  },
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#sitio`,
+  url: business.url,
+  name: SITE_NAME,
+  inLanguage: 'es-CO',
+  publisher: { '@id': orgId },
+};
+
+const webpage = {
+  '@type': 'WebPage',
+  '@id': `${canonical}#pagina`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'es-CO',
+  isPartOf: { '@id': `${SITE_URL}/#sitio` },
+  about: { '@id': orgId },
+  primaryImageOfPage: ogImageUrl,
+};
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [organization, website, webpage, ...jsonLd],
 };
 ---
 
@@ -80,9 +125,15 @@ const jsonLd = {
 {!noindex && <link rel="canonical" href={canonical} />}
 <meta
   name="robots"
-  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
 />
 <meta name="theme-color" content="#1E3A8A" />
+<meta name="author" content={business.legalName} />
+
+<!-- Recursos para agentes y asistentes de IA -->
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Resumen de Frigorinoquia para modelos de lenguaje" />
+<link rel="alternate" type="application/json" href="/empresa.json" title="Datos de Frigorinoquia en JSON" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
 <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
 <meta property="og:type" content="website" />
@@ -91,21 +142,19 @@ const jsonLd = {
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} />
+<meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Planta de beneficio animal Frigorinoquia en Tauramena, Casanare" />
+<meta property="og:image:alt" content={title} />
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image" content={ogImageUrl} />
 
 <!-- Ubicación geográfica -->
 <meta name="geo.region" content="CO-CAS" />
 <meta name="geo.placename" content="Tauramena, Casanare" />
 
-{structuredData && (
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-)}
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}

@@ -9,12 +9,13 @@
       </a>
       
       <nav class="desktop-nav">
-        <a href="#inicio" class="nav-link">Inicio</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#impacto" class="nav-link">Impacto</a>
-        <a href="#normativa" class="nav-link">Normativa</a>
-        <a href="#contacto" class="nav-link cta">Contacto</a>
+        <a href="/#inicio" class="nav-link">Inicio</a>
+        <a href="/#nosotros" class="nav-link">Nosotros</a>
+        <a href="/#servicios" class="nav-link">Servicios</a>
+        <a href="/#impacto" class="nav-link">Impacto</a>
+        <a href="/#normativa" class="nav-link">Normativa</a>
+        <a href="/desposte" class="nav-link">Desposte</a>
+        <a href="/#contacto" class="nav-link cta">Contacto</a>
       </nav>
       
       <button id="mobile-menu-button" class="menu-button" aria-label="Abrir menú" aria-expanded="false">
@@ -26,12 +27,13 @@
       <!-- Mobile Menu -->
       <div id="mobile-menu" class="mobile-menu">
         <div class="mobile-menu-container">
-          <a href="#inicio" class="mobile-nav-link">Inicio</a>
-          <a href="#nosotros" class="mobile-nav-link">Nosotros</a>
-          <a href="#servicios" class="mobile-nav-link">Servicios</a>
-          <a href="#impacto" class="mobile-nav-link">Impacto Regional</a>
-          <a href="#normativa" class="mobile-nav-link">Normativa</a>
-          <a href="#contacto" class="mobile-nav-link mobile-cta">Contacto</a>
+          <a href="/#inicio" class="mobile-nav-link">Inicio</a>
+          <a href="/#nosotros" class="mobile-nav-link">Nosotros</a>
+          <a href="/#servicios" class="mobile-nav-link">Servicios</a>
+          <a href="/#impacto" class="mobile-nav-link">Impacto Regional</a>
+          <a href="/#normativa" class="mobile-nav-link">Normativa</a>
+          <a href="/desposte" class="mobile-nav-link">Sala de Desposte</a>
+          <a href="/#contacto" class="mobile-nav-link mobile-cta">Contacto</a>
         </div>
       </div>
     </div>
@@ -397,7 +399,7 @@
           if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
             document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
               link.classList.remove('active');
-              if (link.getAttribute('href') === `#${sectionId}`) {
+              if (link.getAttribute('href') === `/#${sectionId}`) {
                 link.classList.add('active');
               }
             });
@@ -461,20 +463,28 @@
         mobileMenu.style.display = 'none';
       }
       handleScroll();
+
+      if (window.location.pathname.startsWith('/desposte')) {
+        document.querySelectorAll('a[href="/desposte"]').forEach(link => {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        });
+      }
       
       // Añadir manejo para los enlaces del nav
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      // Enlaces "/#seccion": en la portada hacen scroll suave; en otras páginas
+      // (p. ej. /desposte) navegan normalmente a la portada.
+      document.querySelectorAll('a[href^="/#"]').forEach(anchor => {
         // Usar función de flecha para evitar problemas con 'this'
         anchor.addEventListener('click', (e: Event) => {
-          e.preventDefault();
-          
           const element = e.currentTarget as HTMLAnchorElement;
-          const targetId = element.getAttribute('href');
+          const targetId = element.getAttribute('href')?.slice(1);
           if (!targetId) return;
-          
+
           const targetElement = document.querySelector(targetId);
-          
+
           if (targetElement) {
+            e.preventDefault();
             const headerEl = header as HTMLElement;
             const headerHeight = headerEl ? headerEl.offsetHeight : 0;
             const targetEl = targetElement as HTMLElement;
