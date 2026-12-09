@@ -1,134 +1,120 @@
 ---
-// Footer.astro - Pie de página: datos legales, contacto y enlaces.
+// Footer.astro - Cierre con llamado a la acción, datos y nombre en gran formato.
 import Icon from '../Icon/Icon.astro';
 import { business } from '../../data/business';
 
 const year = new Date().getFullYear();
 const a = business.address;
+const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
 ---
 
-<footer class="footer on-dark">
-  <div class="container footer__grid">
-    <div class="footer__brand">
-      <img src="/images/logo-white.svg" alt="Frigorinoquia" width="150" height="55" loading="lazy" />
-      <p>
-        Planta de beneficio bovino y sala de desposte mixto en Tauramena, Casanare. Autorizada por el INVIMA bajo el
-        Decreto 1500 de 2007.
-      </p>
-      <p class="footer__code">INVIMA {business.invimaCode}</p>
-    </div>
+<footer class="footer on-dark grain">
+  <div class="container footer__top">
+    <p class="footer__claim">¿Tiene un lote <em>para esta semana?</em></p>
+    <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
+      Escribir por WhatsApp <span class="btn__icon"><Icon name="arrow-right" /></span>
+    </a>
+  </div>
 
+  <div class="container footer__grid">
     <div>
-      <h2 class="footer__title">Contacto</h2>
+      <h2 class="footer__title mono">Planta</h2>
+      <p>{a.street}<br />{a.locality}, {a.region}</p>
+    </div>
+    <div>
+      <h2 class="footer__title mono">Contacto</h2>
       <ul class="footer__list">
-        <li>
-          <Icon name="map-pin" size={18} />
-          <span>{a.street}<br />{a.locality}, {a.region}</span>
-        </li>
-        {
-          business.phones.map((p) => (
-            <li>
-              <Icon name="phone" size={18} />
-              <a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>
-            </li>
-          ))
-        }
-        <li>
-          <Icon name="mail" size={18} />
-          <a href={`mailto:${business.email}`}>{business.email}</a>
-        </li>
+        {business.phones.map((p) => <li><a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></li>)}
+        <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
       </ul>
     </div>
-
     <div>
-      <h2 class="footer__title">Sitio</h2>
-      <ul class="footer__links">
+      <h2 class="footer__title mono">Sitio</h2>
+      <ul class="footer__list">
         <li><a href="/#servicios">Servicios</a></li>
         <li><a href="/desposte">Sala de desposte</a></li>
         <li><a href="/#trazabilidad">Trazabilidad</a></li>
-        <li><a href="/#nosotros">Normativa</a></li>
         <li><a href="/#contacto">Contacto</a></li>
       </ul>
     </div>
-
     <div>
-      <h2 class="footer__title">Horario</h2>
-      <ul class="footer__list">
-        <li>
-          <Icon name="clock" size={18} />
-          <span>Lunes a viernes<br />7:00 a. m. – 5:00 p. m.</span>
-        </li>
-      </ul>
-      <p class="footer__note">Sábados: confirme el horario por WhatsApp.</p>
+      <h2 class="footer__title mono">Horario</h2>
+      <p>Lunes a viernes<br />7:00 a. m. – 5:00 p. m.</p>
+      <p class="footer__note">Sábados: confirme por WhatsApp.</p>
     </div>
   </div>
 
-  <div class="container footer__bottom">
+  <p class="footer__word" aria-hidden="true">Frigorinoquia</p>
+
+  <div class="container footer__bottom mono">
     <p>© {year} {business.legalName} · NIT {business.taxId}</p>
-    <p>Tauramena, Casanare, Colombia</p>
+    <p>INVIMA {business.invimaCode}</p>
   </div>
 </footer>
 
 <style>
   .footer {
+    position: relative;
+    overflow: hidden;
     background: var(--navy-950);
     color: var(--on-dark-muted);
-    font-size: var(--text-sm);
-    padding-top: var(--space-9);
+    padding-top: var(--space-10);
+  }
+
+  .footer > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-bottom: var(--space-9);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .footer__claim {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--on-dark);
+    max-width: 16ch;
+  }
+
+  .footer__claim em {
+    color: var(--amber-500);
   }
 
   .footer__grid {
     display: grid;
-    grid-template-columns: 1.4fr 1.2fr 0.8fr 1fr;
-    gap: var(--space-7);
-  }
-
-  .footer__brand img {
-    width: 140px;
-    height: auto;
-    margin-bottom: var(--space-4);
-  }
-
-  .footer__brand p {
-    max-width: 36ch;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+    font-size: var(--text-sm);
     line-height: 1.6;
   }
 
-  .footer__code {
-    margin-top: var(--space-4);
-    color: var(--on-dark);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
   .footer__title {
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 600;
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--on-dark);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
-  .footer__list,
-  .footer__links {
+  .footer__list {
     list-style: none;
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .footer__list li {
-    display: flex;
-    gap: var(--space-3);
-    line-height: 1.5;
-  }
-
-  .footer__list svg {
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--amber-500);
   }
 
   .footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
     color: var(--on-dark-muted);
     text-decoration: none;
     transition: color var(--dur) var(--ease-out);
@@ -136,21 +122,28 @@ const a = business.address;
 
   .footer a:hover {
     color: var(--on-dark);
-    text-decoration: underline;
   }
 
-  .footer__links {
-    gap: 0;
-  }
-
-  .footer__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
+  .footer .btn {
+    color: var(--navy-950);
+    min-height: 52px;
   }
 
   .footer__note {
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .footer__word {
+    font-family: var(--font-display);
+    font-size: 16.5vw;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    text-align: center;
+    color: var(--on-dark);
+    opacity: 0.08;
+    white-space: nowrap;
+    user-select: none;
+    margin-bottom: calc(-0.12 * 16.5vw);
   }
 
   .footer__bottom {
@@ -158,13 +151,12 @@ const a = business.address;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2);
-    margin-top: var(--space-8);
     padding-block: var(--space-5);
     border-top: 1px solid var(--border-dark);
     font-size: var(--text-xs);
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 899px) {
     .footer__grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -173,11 +165,15 @@ const a = business.address;
   @media (max-width: 599px) {
     .footer__grid {
       grid-template-columns: 1fr;
-      gap: var(--space-6);
     }
 
-    .footer__links a {
+    .footer a {
       min-height: 44px;
+    }
+
+    .footer__top .btn {
+      width: 100%;
+      justify-content: space-between;
     }
   }
 </style>

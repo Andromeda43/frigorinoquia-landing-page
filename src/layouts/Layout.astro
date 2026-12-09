@@ -11,6 +11,8 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   jsonLd?: Record<string, unknown>[];
+  /** La navegación va transparente sobre un hero oscuro a pantalla completa. */
+  navOverlay?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   noindex = false,
   ogImage,
   jsonLd,
+  navOverlay = false,
 } = Astro.props;
 ---
 
@@ -27,43 +30,35 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1733" />
+    <meta name="theme-color" content="#0c111b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <SEO title={title} description={description} noindex={noindex} ogImage={ogImage} jsonLd={jsonLd} />
+    <script is:inline>
+      // Activa las animaciones solo si el usuario no pide movimiento reducido.
+      // Si el script principal no arranca en 3 s, se muestra todo igualmente.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(function () {
+          if (!window.__motion) document.documentElement.classList.remove('motion');
+        }, 3000);
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
     />
   </head>
   <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
-    <Navbar />
+    <Navbar overlay={navOverlay} />
     <main id="contenido">
       <slot />
     </main>
     <Footer />
-
     <script>
-      // Aparición suave (opacity + transform). reduced-motion se respeta en CSS.
-      const items = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px' },
-        );
-        items.forEach((el) => io.observe(el));
-      } else {
-        items.forEach((el) => el.classList.add('is-visible'));
-      }
+      import '../scripts/motion';
     </script>
   </body>
 </html>

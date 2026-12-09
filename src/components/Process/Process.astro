@@ -1,0 +1,140 @@
+---
+// Process.astro - Proceso de beneficio. En escritorio la sección se fija y las
+// fotos avanzan en horizontal con el scroll; en móvil se deslizan con el dedo.
+import { Image } from 'astro:assets';
+import recepcion from '../../assets/images/services/recepcion.jpg';
+import corrales from '../../assets/images/services/corrales.jpg';
+import sacrificio from '../../assets/images/services/sacrificio.jpg';
+import cuartosFrios from '../../assets/images/services/cuartos-frios.jpg';
+import despacho from '../../assets/images/services/despacho.jpg';
+
+const steps = [
+  { title: 'Recepción', text: 'Guía SINIGAN y código único por animal.', src: recepcion, alt: 'Bovino con código de identificación en la recepción' },
+  { title: 'Corrales', text: 'Reposo y examen ante mortem.', src: corrales, alt: 'Corrales de reposo de la planta' },
+  { title: 'Beneficio', text: 'Inspección post mortem y peso en caliente.', src: sacrificio, alt: 'Línea de beneficio bovino' },
+  { title: 'Cuarto frío', text: 'Canales entre 0 y 4 °C.', src: cuartosFrios, alt: 'Canales refrigeradas en el cuarto frío' },
+  { title: 'Despacho', text: 'Guía numerada, precinto y temperatura.', src: despacho, alt: 'Canales marcadas y listas para despacho' },
+];
+---
+
+<section id="beneficio" class="process" data-hscroll aria-labelledby="process-title">
+  <div class="process__inner">
+    <header class="container process__head">
+      <p class="eyebrow">Proceso de beneficio</p>
+      <h2 id="process-title" class="h2" data-split>Cinco pasos, <em>un solo registro.</em></h2>
+    </header>
+
+    <ol class="process__track" data-hscroll-track>
+      {
+        steps.map((s, i) => (
+          <li class="step">
+            <div class="step__media media-mask">
+              <Image src={s.src} alt={s.alt} widths={[400, 640, 880]} sizes="(max-width: 1023px) 78vw, 34vw" format="webp" quality={72} loading="lazy" />
+            </div>
+            <div class="step__meta">
+              <span class="mono">0{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .process__inner {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--space-10);
+  }
+
+  .process__head .h2 {
+    margin-bottom: var(--space-8);
+  }
+
+  .process__track {
+    list-style: none;
+    display: flex;
+    gap: var(--space-6);
+    padding-inline: max(var(--space-6), calc((100vw - var(--vp-wide)) / 2 + var(--space-6)));
+    width: 100%;
+  }
+
+  .step {
+    flex: 0 0 min(34vw, 480px);
+  }
+
+  .step__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .step__meta {
+    display: flex;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .step__meta .mono {
+    font-size: var(--text-sm);
+    color: var(--text-subtle);
+    padding-top: 6px;
+  }
+
+  .step__meta h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+  }
+
+  .step__meta p {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .process__inner {
+      min-height: 0;
+    }
+
+    .process__track {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: var(--space-2);
+    }
+
+    .process__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step {
+      flex-basis: 78vw;
+      scroll-snap-align: start;
+      scroll-margin-left: var(--space-5);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .process__inner {
+      padding-block: var(--space-10);
+    }
+
+    .process__track {
+      padding-inline: var(--space-5);
+      gap: var(--space-4);
+    }
+  }
+</style>

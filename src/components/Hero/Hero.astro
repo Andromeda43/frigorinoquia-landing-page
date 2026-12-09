@@ -1,5 +1,6 @@
 ---
-// Hero.astro - Promesa principal, dos acciones y datos verificables.
+// Hero.astro - Portada a pantalla completa con foto/video, titular editorial
+// y datos verificables.
 import { Image } from 'astro:assets';
 import heroBg from '../../assets/images/hero-bg.jpg';
 import Icon from '../Icon/Icon.astro';
@@ -8,76 +9,88 @@ import { coverageStats } from '../../data/coverage';
 
 const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
 const facts = [
-  { value: business.invimaCode, label: 'Código INVIMA' },
-  { value: 'Bovino y porcino', label: 'Sala de desposte mixto' },
-  { value: '0 °C a 4 °C', label: 'Cadena de frío' },
-  { value: `${coverageStats.departments} departamentos`, label: 'Con clientes activos' },
+  { label: 'INVIMA', value: business.invimaCode },
+  { label: 'Especies', value: 'Res y cerdo' },
+  { label: 'Frío', value: '0–4 °C' },
+  { label: 'Cobertura', value: `${coverageStats.departments} departamentos` },
 ];
 ---
 
-<section id="inicio" class="hero on-dark">
+<section id="inicio" class="hero on-dark grain">
   <div class="hero__media" aria-hidden="true">
-    <Image
-      src={heroBg}
-      alt=""
-      widths={[640, 960, 1280, 1920]}
-      sizes="100vw"
-      format="webp"
-      quality={70}
-      loading="eager"
-      fetchpriority="high"
-      class="hero__img"
-    />
-    <div id="hero-video" class="hero__video"></div>
+    <div class="hero__parallax" data-parallax="0.25">
+      <Image
+        src={heroBg}
+        alt=""
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        format="webp"
+        quality={72}
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+      <div id="hero-video" class="hero__video"></div>
+    </div>
     <div class="hero__shade"></div>
   </div>
 
   <div class="container hero__content">
-    <p class="hero__eyebrow">Tauramena, Casanare · INVIMA {business.invimaCode}</p>
-    <h1 class="hero__title">Beneficio bovino y desposte con trazabilidad del animal al corte</h1>
-    <p class="hero__lead">Planta de beneficio y sala de desposte de res y cerdo en Tauramena, Casanare.</p>
-    <div class="hero__actions">
-      <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
-        <Icon name="whatsapp" /> Cotizar por WhatsApp
-      </a>
-      <a href="#servicios" class="btn btn--ghost-dark">Ver servicios</a>
+    <p class="eyebrow" data-reveal data-reveal-delay="0.1">Tauramena, Casanare · Desde la Orinoquia</p>
+    <h1 class="hero__title" data-split="load">Beneficio y desposte, <em>del animal al corte.</em></h1>
+    <div class="hero__foot">
+      <p class="hero__lead" data-reveal data-reveal-delay="0.6">
+        Planta de beneficio bovino y sala de desposte de res y cerdo, autorizada por el INVIMA.
+      </p>
+      <div class="hero__actions" data-reveal data-reveal-delay="0.75">
+        <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
+          Cotizar por WhatsApp <span class="btn__icon"><Icon name="arrow-right" /></span>
+        </a>
+        <a href="#servicios" class="btn btn--ghost-dark btn--plain">Ver servicios</a>
+      </div>
     </div>
   </div>
 
-  <div class="hero__facts">
-    <dl class="container hero__facts-grid">
-      {
-        facts.map((f) => (
-          <div>
-            <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </div>
+  <dl class="container hero__facts" data-reveal="stagger" data-reveal-delay="0.9">
+    {
+      facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
 </section>
 
 <style>
   .hero {
     position: relative;
-    color: var(--on-dark);
     display: flex;
     flex-direction: column;
-    min-height: min(80vh, 720px);
+    justify-content: flex-end;
+    min-height: 100svh;
     overflow: hidden;
+    color: var(--on-dark);
     background: var(--navy-950);
   }
 
   .hero__media,
-  .hero__shade,
-  .hero__video {
+  .hero__shade {
     position: absolute;
     inset: 0;
   }
 
+  .hero__parallax {
+    position: absolute;
+    inset: -12% 0;
+  }
+
   .hero__media :global(.hero__img),
+  .hero__video,
   .hero__video :global(video) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -85,7 +98,7 @@ const facts = [
 
   .hero__video {
     opacity: 0;
-    transition: opacity var(--dur-slow) var(--ease-out);
+    transition: opacity 600ms var(--ease-out);
   }
 
   .hero__video.is-ready {
@@ -93,39 +106,45 @@ const facts = [
   }
 
   .hero__shade {
-    background: linear-gradient(90deg, rgba(11, 23, 51, 0.92) 0%, rgba(11, 23, 51, 0.78) 45%, rgba(11, 23, 51, 0.35) 100%);
+    background:
+      linear-gradient(180deg, rgba(12, 17, 27, 0.55) 0%, rgba(12, 17, 27, 0) 30%),
+      linear-gradient(0deg, rgba(12, 17, 27, 0.95) 0%, rgba(12, 17, 27, 0.55) 45%, rgba(12, 17, 27, 0.2) 100%);
   }
 
   .hero__content {
     position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: var(--space-9) var(--space-8);
+    z-index: 1;
+    padding-top: calc(var(--header-h) + var(--space-9));
+    padding-bottom: var(--space-8);
   }
 
-  .hero__eyebrow {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--amber-500);
-    margin-bottom: var(--space-4);
+  .hero__content .eyebrow {
+    color: var(--on-dark);
   }
 
   .hero__title {
     font-size: var(--text-5xl);
-    line-height: 1.1;
-    max-width: 18ch;
-    margin-bottom: var(--space-5);
+    line-height: 0.95;
+    max-width: 14ch;
+    margin-bottom: var(--space-8);
+  }
+
+  .hero__title em {
+    color: var(--amber-500);
+  }
+
+  .hero__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
   }
 
   .hero__lead {
     font-size: var(--text-lg);
     color: var(--on-dark-muted);
-    max-width: 58ch;
-    margin-bottom: var(--space-6);
+    max-width: 40ch;
   }
 
   .hero__actions {
@@ -136,89 +155,69 @@ const facts = [
 
   .hero__facts {
     position: relative;
-    border-top: 1px solid var(--border-dark);
-    background: rgba(11, 23, 51, 0.88);
-  }
-
-  .hero__facts-grid {
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border-dark);
   }
 
-  .hero__facts-grid div {
-    padding: var(--space-5) var(--space-5) var(--space-5) 0;
-  }
-
-  .hero__facts-grid div + div {
-    padding-left: var(--space-5);
-    border-left: 1px solid var(--border-dark);
+  .hero__facts div {
+    padding: var(--space-5) var(--space-4) var(--space-6) 0;
   }
 
   .hero__facts dt {
-    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--on-dark-muted);
+    margin-bottom: var(--space-1);
   }
 
   .hero__facts dd {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 600;
-    color: var(--on-dark);
+    font-size: var(--text-lg);
+    font-weight: 500;
   }
 
-  @media (max-width: 899px) {
-    .hero__facts-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 767px) {
+    .hero__title {
+      margin-bottom: var(--space-6);
     }
 
-    .hero__facts-grid div:nth-child(3) {
-      padding-left: 0;
-      border-left: 0;
-    }
-
-    .hero__facts-grid div:nth-child(n + 3) {
-      border-top: 1px solid var(--border-dark);
-    }
-  }
-
-  @media (max-width: 599px) {
-    .hero__shade {
-      background: rgba(11, 23, 51, 0.82);
-    }
-
-    .hero__content {
-      padding-block: var(--space-9) var(--space-8);
-    }
-
+    .hero__actions,
     .hero__actions .btn {
       width: 100%;
     }
 
-    .hero__facts dd {
-      font-size: var(--text-base);
+    .hero__actions .btn {
+      justify-content: space-between;
     }
 
-    .hero__facts-grid div,
-    .hero__facts-grid div + div {
+    .hero__actions .btn--plain {
+      justify-content: center;
+    }
+
+    .hero__facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero__facts div {
       padding-block: var(--space-4);
+    }
+
+    .hero__facts div:nth-child(n + 3) {
+      border-top: 1px solid var(--border-dark);
     }
   }
 </style>
 
 <script>
-  // El video aéreo se carga solo en pantallas grandes, sin ahorro de datos
-  // y sin preferencia de movimiento reducido. La foto queda como respaldo.
+  // Video aéreo solo en pantallas grandes, sin ahorro de datos ni movimiento reducido.
   function loadVideo() {
     const box = document.getElementById('hero-video');
     if (!box) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (
-      window.innerWidth < 768 ||
-      conn?.saveData ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
+    if (window.innerWidth < 768 || conn?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const video = document.createElement('video');
     Object.assign(video, { autoplay: true, loop: true, muted: true, playsInline: true });
     video.setAttribute('aria-hidden', 'true');

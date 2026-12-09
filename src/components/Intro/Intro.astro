@@ -1,0 +1,102 @@
+---
+// Intro.astro - Cinta de credenciales y frase de presentación.
+import { business } from '../../data/business';
+import { coverageStats } from '../../data/coverage';
+
+const items = [
+  `INVIMA ${business.invimaCode}`,
+  'Decreto 1500 de 2007',
+  'Res y cerdo',
+  'Cadena de frío 0–4 °C',
+  'Empaque al vacío',
+  `${coverageStats.departments} departamentos`,
+  'Trazabilidad por lote',
+];
+---
+
+<div class="marquee" data-marquee aria-label="Credenciales">
+  <div class="marquee__track">
+    {
+      [0, 1].map((copy) => (
+        <ul class="marquee__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {items.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<section class="section intro">
+  <div class="container intro__grid">
+    <p class="eyebrow">La planta</p>
+    <p class="intro__statement" data-words>
+      Recibimos su ganado o sus canales. Le entregamos canales refrigeradas o cortes empacados al vacío, cada uno con su
+      lote, su etiqueta y sus documentos.
+    </p>
+  </div>
+</section>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    background: var(--amber-500);
+    color: var(--navy-950);
+    padding-block: var(--space-4);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee__list {
+    display: flex;
+    list-style: none;
+  }
+
+  .marquee__list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding-right: var(--space-6);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .marquee__list li::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--navy-950);
+  }
+
+  .intro__grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: var(--space-6);
+  }
+
+  .intro__statement {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  @media (max-width: 767px) {
+    .intro__grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .marquee__list li {
+      font-size: var(--text-xl);
+    }
+  }
+</style>

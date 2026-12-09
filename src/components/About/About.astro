@@ -4,160 +4,177 @@ import { business } from '../../data/business';
 import { coverageCities, coverageStats } from '../../data/coverage';
 
 const credential = [
-  { label: 'Autorización', value: 'Beneficio bovino y desposte mixto (res y cerdo)' },
+  { label: 'Autorización', value: 'Beneficio bovino y desposte mixto' },
   { label: 'Norma', value: 'Decreto 1500 de 2007' },
-  { label: 'NIT', value: `${business.taxId} · ${business.legalName}` },
+  { label: 'NIT', value: business.taxId },
 ];
 
-// Departamentos ordenados por número de clientes.
 const departments = [...new Set(coverageCities.map((c) => c.department))].sort(
   (a, b) =>
     coverageCities.filter((c) => c.department === b).reduce((s, c) => s + c.customers, 0) -
     coverageCities.filter((c) => c.department === a).reduce((s, c) => s + c.customers, 0),
 );
+
+const stats = [
+  { value: coverageStats.customers, label: 'Clientes activos' },
+  { value: coverageStats.cities, label: 'Municipios' },
+  { value: coverageStats.departments, label: 'Departamentos' },
+];
 ---
 
 <section id="nosotros" class="section">
-  <div class="container about">
-    <div class="reveal">
-      <p class="eyebrow">Nosotros</p>
-      <h2 class="h2">Planta autorizada para vender en todo el país</h2>
-      <p class="about__lead">
-        Desde Tauramena atendemos a ganaderos, carnicerías, supermercados y distribuidores que necesitan carne con
-        respaldo sanitario y documentos en regla.
-      </p>
+  <div class="container">
+    <div class="about">
+      <header>
+        <p class="eyebrow" data-reveal>Nosotros</p>
+        <h2 class="h2" data-split>Una planta del Casanare, <em>autorizada para todo el país.</em></h2>
+        <p class="lead" data-reveal>
+          Atendemos a ganaderos, carnicerías, supermercados y distribuidores que necesitan carne con respaldo sanitario
+          y documentos en regla.
+        </p>
+      </header>
 
-      <dl id="cobertura" class="stats">
-        <div>
-          <dt>Clientes activos</dt>
-          <dd>{coverageStats.customers}</dd>
-        </div>
-        <div>
-          <dt>Municipios</dt>
-          <dd>{coverageStats.cities}</dd>
-        </div>
-        <div>
-          <dt>Departamentos</dt>
-          <dd>{coverageStats.departments}</dd>
-        </div>
-      </dl>
-      <p class="about__depts">{departments.join(' · ')}</p>
+      <aside id="normativa" class="seal on-dark grain" data-reveal aria-labelledby="seal-title">
+        <p id="seal-title" class="seal__label mono">Código INVIMA</p>
+        <p class="seal__code">{business.invimaCode}</p>
+        <dl class="seal__list">
+          {
+            credential.map((c) => (
+              <div>
+                <dt class="mono">{c.label}</dt>
+                <dd>{c.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
     </div>
 
-    <aside id="normativa" class="cred card reveal" aria-labelledby="cred-title">
-      <div class="cred__head">
-        <p id="cred-title" class="cred__label">Código INVIMA</p>
-        <p class="cred__code">{business.invimaCode}</p>
-      </div>
-      <dl class="cred__list">
-        {
-          credential.map((c) => (
-            <div>
-              <dt>{c.label}</dt>
-              <dd>{c.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </aside>
+    <dl id="cobertura" class="stats">
+      {
+        stats.map((s) => (
+          <div data-reveal>
+            <dd data-count>{s.value}</dd>
+            <dt>{s.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="depts" data-reveal>
+      <span class="mono">Presencia en</span>
+      {departments.join(' · ')}
+    </p>
   </div>
 </section>
 
 <style>
   .about {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: var(--space-9);
-    align-items: center;
+    grid-template-columns: 7fr 4fr;
+    gap: var(--space-10);
+    align-items: end;
   }
 
-  .about__lead {
-    color: var(--text-muted);
-    font-size: var(--text-lg);
-    max-width: 55ch;
-    margin-bottom: var(--space-6);
+  .seal {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-7);
+    border-radius: var(--radius-lg);
+    background: var(--navy-950);
+    color: var(--on-dark);
+  }
+
+  .seal > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .seal__label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+  }
+
+  .seal__code {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    line-height: 1;
+    color: var(--amber-500);
+    margin-block: var(--space-2) var(--space-6);
+  }
+
+  .seal__list div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border-dark);
+    font-size: var(--text-sm);
+  }
+
+  .seal__list dt {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+    padding-top: 2px;
+  }
+
+  .seal__list dd {
+    text-align: right;
   }
 
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    margin-top: var(--space-10);
+    border-top: 1px solid var(--border-strong);
   }
 
   .stats div {
-    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column-reverse;
+    padding: var(--space-6) var(--space-6) 0 0;
   }
 
   .stats div + div {
+    padding-left: var(--space-6);
     border-left: 1px solid var(--border);
-  }
-
-  .stats dt {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
   }
 
   .stats dd {
     font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: 600;
+    font-size: clamp(4rem, 2rem + 8vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
     color: var(--navy-700);
-    line-height: 1.2;
     font-variant-numeric: tabular-nums;
   }
 
-  .about__depts {
-    margin-top: var(--space-4);
-    font-size: var(--text-sm);
+  .stats dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--text-muted);
-    line-height: 1.6;
+    margin-bottom: var(--space-4);
   }
 
-  .cred {
-    overflow: hidden;
+  .depts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-8);
+    color: var(--text-muted);
   }
 
-  .cred__head {
-    padding: var(--space-6);
-    background: var(--navy-950);
-    color: var(--on-dark);
-  }
-
-  .cred__label {
-    font-size: var(--text-sm);
-    color: var(--on-dark-muted);
-  }
-
-  .cred__code {
-    font-family: var(--font-display);
-    font-size: var(--text-5xl);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--amber-500);
-    line-height: 1.1;
-  }
-
-  .cred__list div {
-    display: grid;
-    grid-template-columns: 104px 1fr;
-    gap: var(--space-4);
-    padding: var(--space-3) var(--space-6);
-    border-top: 1px solid var(--border);
-    font-size: var(--text-sm);
-    line-height: 1.5;
-  }
-
-  .cred__list div:first-child {
-    border-top: 0;
-  }
-
-  .cred__list dt {
+  .depts .mono {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--text-subtle);
-  }
-
-  .cred__list dd {
-    font-weight: 500;
+    padding-top: 4px;
   }
 
   @media (max-width: 1023px) {
@@ -168,26 +185,17 @@ const departments = [...new Set(coverageCities.map((c) => c.department))].sort(
   }
 
   @media (max-width: 599px) {
-    .about__lead {
-      font-size: var(--text-base);
+    .seal {
+      padding: var(--space-6);
     }
 
-    .stats div {
-      padding: var(--space-3);
+    .stats div,
+    .stats div + div {
+      padding: var(--space-4) var(--space-2) 0 var(--space-3);
     }
 
-    .stats dd {
-      font-size: var(--text-2xl);
-    }
-
-    .cred__head,
-    .cred__list div {
-      padding-inline: var(--space-5);
-    }
-
-    .cred__list div {
-      grid-template-columns: 1fr;
-      gap: 0;
+    .stats div:first-child {
+      padding-left: 0;
     }
   }
 </style>

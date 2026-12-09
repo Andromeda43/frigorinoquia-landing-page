@@ -1,18 +1,14 @@
 ---
-// Services.astro - Las dos líneas de servicio y el proceso de beneficio en fotos.
+// Services.astro - Las dos líneas de servicio, en formato editorial.
 import { Image } from 'astro:assets';
 import Icon from '../Icon/Icon.astro';
 import planta from '../../assets/images/hero-bg.jpg';
 import empaque from '../../assets/images/desposte/empaque-al-vacio.jpg';
-import recepcion from '../../assets/images/services/recepcion.jpg';
-import corrales from '../../assets/images/services/corrales.jpg';
-import sacrificio from '../../assets/images/services/sacrificio.jpg';
-import cuartosFrios from '../../assets/images/services/cuartos-frios.jpg';
-import despacho from '../../assets/images/services/despacho.jpg';
 
 const lines = [
   {
-    audience: 'Para ganaderos y comercializadores',
+    n: '01',
+    audience: 'Ganaderos y comercializadores',
     title: 'Beneficio bovino',
     image: planta,
     alt: 'Vista aérea de la planta de beneficio Frigorinoquia en Tauramena',
@@ -20,7 +16,8 @@ const lines = [
     cta: { href: '#beneficio', label: 'Ver el proceso' },
   },
   {
-    audience: 'Para carnicerías, supermercados y distribuidores',
+    n: '02',
+    audience: 'Carnicerías, supermercados y distribuidores',
     title: 'Desposte de res y cerdo',
     image: empaque,
     alt: 'Cortes de res empacados al vacío y etiquetados en la sala de desposte',
@@ -28,31 +25,26 @@ const lines = [
     cta: { href: '/desposte', label: 'Conocer la sala de desposte' },
   },
 ];
-
-const steps = [
-  { title: 'Recepción', src: recepcion, alt: 'Bovino con código de identificación en la zona de recepción' },
-  { title: 'Corrales', src: corrales, alt: 'Corrales de reposo de la planta' },
-  { title: 'Beneficio', src: sacrificio, alt: 'Línea de beneficio bovino con inspección sanitaria' },
-  { title: 'Cuarto frío, 0–4 °C', src: cuartosFrios, alt: 'Canales refrigeradas en el cuarto frío' },
-  { title: 'Despacho', src: despacho, alt: 'Canales marcadas y listas para despacho' },
-];
 ---
 
-<section id="servicios" class="section section--surface">
+<section id="servicios" class="section services">
   <div class="container">
-    <header class="section-head reveal">
-      <p class="eyebrow">Servicios</p>
-      <h2 class="h2">Del animal en pie al corte empacado</h2>
+    <header class="section-head">
+      <p class="eyebrow" data-reveal>Servicios</p>
+      <h2 class="h2" data-split>Dos servicios, <em>una sola cadena de frío.</em></h2>
     </header>
 
-    <div class="lines">
+    <div class="rows">
       {
-        lines.map((l) => (
-          <article class="line card reveal">
-            <Image src={l.image} alt={l.alt} widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 580px" format="webp" quality={72} loading="lazy" class="line__img" />
-            <div class="line__body">
-              <p class="line__audience">{l.audience}</p>
-              <h3 class="line__title">{l.title}</h3>
+        lines.map((l, i) => (
+          <article class:list={['row', { 'row--flip': i % 2 === 1 }]}>
+            <div class="row__media media-mask" data-img-reveal>
+              <Image src={l.image} alt={l.alt} widths={[560, 840, 1120]} sizes="(max-width: 899px) 100vw, 720px" format="webp" quality={74} loading="lazy" />
+            </div>
+            <div class="row__body" data-reveal>
+              <span class="row__n mono">{l.n}</span>
+              <p class="row__audience">{l.audience}</p>
+              <h3 class="row__title">{l.title}</h3>
               <ul class="check-list">
                 {l.points.map((p) => <li>{p}</li>)}
               </ul>
@@ -64,165 +56,83 @@ const steps = [
         ))
       }
     </div>
-
-    <div id="beneficio" class="process">
-      <h3 class="process__title reveal">Proceso de beneficio</h3>
-      <ol class="process__grid">
-        {
-          steps.map((s, i) => (
-            <li class="step reveal">
-              <Image src={s.src} alt={s.alt} widths={[320, 480]} sizes="(max-width: 599px) 50vw, (max-width: 1023px) 33vw, 230px" format="webp" quality={70} loading="lazy" class="step__img" />
-              <p class="step__caption">
-                <span>{i + 1}</span> {s.title}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
   </div>
 </section>
 
 <style>
-  .lines {
+  .services {
+    padding-bottom: var(--space-10);
+  }
+
+  .rows {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-11);
   }
 
-  .line {
+  .row {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-9);
+    align-items: center;
+  }
+
+  .row--flip {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .row--flip .row__media {
+    order: 2;
+  }
+
+  .row__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .row__body {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    gap: var(--space-4);
   }
 
-  .line :global(.line__img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  .row__n {
+    font-size: var(--text-sm);
+    color: var(--text-subtle);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
   }
 
-  .line__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    flex: 1;
-    padding: var(--space-6);
-  }
-
-  .line__audience {
+  .row__audience {
     font-size: var(--text-sm);
     color: var(--text-subtle);
   }
 
-  .line__title {
-    font-size: var(--text-2xl);
+  .row__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
     margin-bottom: var(--space-2);
   }
 
-  .line .check-list {
-    flex: 1;
-    align-content: start;
-    margin-bottom: var(--space-2);
-  }
-
-  .line .check-list li {
-    font-size: var(--text-base);
-  }
-
-  .process {
-    margin-top: var(--space-9);
-  }
-
-  .process__title {
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-5);
-  }
-
-  .process__grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: var(--space-4);
-  }
-
-  .step :global(.step__img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-  }
-
-  .step__caption {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-    font-weight: 600;
-    font-size: var(--text-sm);
-  }
-
-  .step__caption span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--navy-700);
-    color: var(--on-dark);
-    font-size: var(--text-xs);
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 1023px) {
-    .process__grid {
-      grid-template-columns: repeat(6, 1fr);
-    }
-
-    .step {
-      grid-column: span 2;
-    }
-
-    .step:nth-child(4) {
-      grid-column: 2 / span 2;
-    }
+  .row .check-list li {
+    font-size: var(--text-lg);
+    color: var(--text);
   }
 
   @media (max-width: 899px) {
-    .lines {
+    .rows {
+      gap: var(--space-9);
+    }
+
+    .row,
+    .row--flip {
       grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 599px) {
-    .line__body {
-      padding: var(--space-5);
+      gap: var(--space-6);
     }
 
-    .process {
-      margin-top: var(--space-8);
-    }
-
-    .process__grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-4) var(--space-3);
-    }
-
-    .step,
-    .step:nth-child(4) {
-      grid-column: auto;
-    }
-
-    .step:last-child {
-      grid-column: 1 / -1;
-    }
-
-    .step:last-child :global(.step__img) {
-      aspect-ratio: 16 / 7;
+    .row--flip .row__media {
+      order: 0;
     }
   }
 </style>

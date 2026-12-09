@@ -9,14 +9,14 @@ const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hol
 
 <section id="contacto" class="section section--surface">
   <div class="container contact">
-    <div class="contact__intro reveal">
+    <div class="contact__intro" data-reveal>
       <p class="eyebrow">Contacto</p>
-      <h2 class="h2">Solicite una cotización</h2>
+      <h2 class="h2" data-split>Solicite una <em>cotización.</em></h2>
       <p class="lead">
         Le respondemos en horario hábil.
       </p>
 
-      <a href={waUrl} class="btn btn--primary contact__wa" target="_blank" rel="noopener">
+      <a href={waUrl} class="btn btn--primary btn--plain contact__wa" target="_blank" rel="noopener">
         <Icon name="whatsapp" /> Escribir por WhatsApp
       </a>
 
@@ -44,7 +44,7 @@ const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hol
 
     <form
       id="contact-form"
-      class="form card reveal"
+      class="form card" data-reveal
       action={`https://formsubmit.co/${business.email}`}
       method="POST"
       novalidate
@@ -111,7 +111,7 @@ const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hol
         <p class="field__error" id="f-consent-err" hidden>Necesitamos su autorización para responderle.</p>
       </div>
 
-      <button type="submit" class="btn btn--navy form__submit">Enviar solicitud</button>
+      <button type="submit" class="btn btn--navy form__submit">Enviar solicitud <span class="btn__icon"><Icon name="arrow-right" /></span></button>
     </form>
   </div>
 </section>
@@ -168,7 +168,7 @@ const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hol
   .form {
     display: grid;
     gap: var(--space-5);
-    padding: var(--space-7);
+    padding: var(--space-8);
   }
 
   .form__row {

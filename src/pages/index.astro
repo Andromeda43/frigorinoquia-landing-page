@@ -2,16 +2,20 @@
 // Portada. Patrón: marketing / home (promesa → prueba → oferta → objeciones → conversión).
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero/Hero.astro';
+import Intro from '../components/Intro/Intro.astro';
 import Services from '../components/Services/Services.astro';
+import Process from '../components/Process/Process.astro';
 import Traceability from '../components/Traceability/Traceability.astro';
 import About from '../components/About/About.astro';
 import FAQ from '../components/FAQ/FAQ.astro';
 import Contact from '../components/Contact/Contact.astro';
 ---
 
-<Layout title="Frigorinoquia | Planta de beneficio bovino y desposte en Casanare">
+<Layout title="Frigorinoquia | Planta de beneficio bovino y desposte en Casanare" navOverlay>
   <Hero />
+  <Intro />
   <Services />
+  <Process />
   <Traceability />
   <About />
   <FAQ />
