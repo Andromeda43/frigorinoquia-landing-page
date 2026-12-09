@@ -1,6 +1,6 @@
 /*
  * site.css — Sistema visual de Frigorinoquia (versión editorial).
- * Titulares: Instrument Serif · Texto: Geist · Etiquetas y cifras: Geist Mono.
+ * Titulares: Big Shoulders Display (afín al logotipo) · Texto: Barlow · Etiquetas: Barlow Condensed.
  * Colores del logo: azul #223F7E y ámbar #F89F0E, sobre fondo hueso.
  */
 
@@ -30,10 +30,10 @@
   --border-dark: rgba(245, 243, 238, 0.14);
 
   /* Tipografía */
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
-  --text-xs: 0.75rem;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -41,7 +41,7 @@
   --text-2xl: 1.75rem;
   --text-3xl: 2.25rem;
   --text-4xl: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-  --text-5xl: clamp(3rem, 1.2rem + 7.2vw, 7.5rem);
+  --text-5xl: clamp(3.75rem, 1.6rem + 8.4vw, 9rem);
 
   /* Espaciado (8 px) */
   --space-1: 0.25rem;
@@ -129,19 +129,20 @@ h4 {
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
 }
 
 h3,
 h4 {
   font-family: var(--font-body);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 em {
-  font-style: italic;
+  font-style: normal;
 }
 
 strong {
@@ -529,8 +530,11 @@ html.motion [data-split].is-in {
   visibility: visible;
 }
 
-.split-line {
-  overflow: hidden;
+/* Espacio extra para que la máscara no corte tildes de las mayúsculas (Á, Í, Ó). */
+.split-line,
+.split-line-mask {
+  padding-top: 0.2em;
+  margin-top: -0.2em;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }

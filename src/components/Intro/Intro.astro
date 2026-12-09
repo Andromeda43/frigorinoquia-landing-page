@@ -4,13 +4,14 @@ import { business } from '../../data/business';
 import { coverageStats } from '../../data/coverage';
 
 const items = [
+  'Planta de beneficio bovino',
   `INVIMA ${business.invimaCode}`,
   'Decreto 1500 de 2007',
-  'Res y cerdo',
+  'Inspección ante y post mortem',
+  'Bienestar animal',
   'Cadena de frío 0–4 °C',
-  'Empaque al vacío',
-  `${coverageStats.departments} departamentos`,
-  'Trazabilidad por lote',
+  'Guía SINIGAN por animal',
+  `Despacho a ${coverageStats.departments} departamentos`,
 ];
 ---
 
@@ -30,10 +31,10 @@ const items = [
 
 <section class="section intro">
   <div class="container intro__grid">
-    <p class="eyebrow">La planta</p>
+    <p class="eyebrow">Planta de beneficio</p>
     <p class="intro__statement" data-words>
-      Recibimos su ganado o sus canales. Le entregamos canales refrigeradas o cortes empacados al vacío, cada uno con su
-      lote, su etiqueta y sus documentos.
+      Usted trae el ganado. Nosotros lo recibimos, lo beneficiamos bajo inspección sanitaria y le entregamos canales
+      refrigeradas, pesadas y con los documentos para venderlas en todo el país.
     </p>
   </div>
 </section>
@@ -62,7 +63,7 @@ const items = [
     gap: var(--space-6);
     padding-right: var(--space-6);
     font-family: var(--font-display);
-    font-style: italic;
+    text-transform: uppercase;
     font-size: var(--text-2xl);
     line-height: 1.2;
     white-space: nowrap;
@@ -84,9 +85,10 @@ const items = [
 
   .intro__statement {
     font-family: var(--font-display);
+    text-transform: none;
     font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
     line-height: 1.1;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
 
   @media (max-width: 767px) {

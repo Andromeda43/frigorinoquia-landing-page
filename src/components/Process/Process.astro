@@ -10,10 +10,10 @@ import despacho from '../../assets/images/services/despacho.jpg';
 
 const steps = [
   { title: 'Recepción', text: 'Guía SINIGAN y código único por animal.', src: recepcion, alt: 'Bovino con código de identificación en la recepción' },
-  { title: 'Corrales', text: 'Reposo y examen ante mortem.', src: corrales, alt: 'Corrales de reposo de la planta' },
-  { title: 'Beneficio', text: 'Inspección post mortem y peso en caliente.', src: sacrificio, alt: 'Línea de beneficio bovino' },
+  { title: 'Corrales', text: 'Reposo, bienestar animal y examen ante mortem.', src: corrales, alt: 'Corrales de reposo de la planta' },
+  { title: 'Beneficio', text: 'Inspección post mortem, peso en caliente y rendimiento.', src: sacrificio, alt: 'Línea de beneficio bovino' },
   { title: 'Cuarto frío', text: 'Canales entre 0 y 4 °C.', src: cuartosFrios, alt: 'Canales refrigeradas en el cuarto frío' },
-  { title: 'Despacho', text: 'Guía numerada, precinto y temperatura.', src: despacho, alt: 'Canales marcadas y listas para despacho' },
+  { title: 'Despacho', text: 'Guía numerada, precinto, temperatura y SINIGAN.', src: despacho, alt: 'Canales marcadas y listas para despacho' },
 ];
 ---
 
@@ -21,7 +21,7 @@ const steps = [
   <div class="process__inner">
     <header class="container process__head">
       <p class="eyebrow">Proceso de beneficio</p>
-      <h2 id="process-title" class="h2" data-split>Cinco pasos, <em>un solo registro.</em></h2>
+      <h2 id="process-title" class="h2" data-split>Del corral <em>al cuarto frío.</em></h2>
     </header>
 
     <ol class="process__track" data-hscroll-track>
@@ -95,6 +95,7 @@ const steps = [
 
   .step__meta h3 {
     font-family: var(--font-display);
+    text-transform: uppercase;
     font-weight: 400;
     font-size: var(--text-3xl);
     line-height: 1.1;

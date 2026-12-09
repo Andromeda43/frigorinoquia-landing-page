@@ -8,16 +8,16 @@ import empaque from '../../assets/images/desposte/empaque-al-vacio.jpg';
 const lines = [
   {
     n: '01',
-    audience: 'Ganaderos y comercializadores',
-    title: 'Beneficio bovino',
+    audience: 'Ganaderos, comercializadores y carnicerías',
+    title: 'Beneficio de su ganado',
     image: planta,
     alt: 'Vista aérea de la planta de beneficio Frigorinoquia en Tauramena',
-    points: ['Código único por animal', 'Inspección ante y post mortem', 'Canales refrigeradas con guía y precinto'],
-    cta: { href: '#beneficio', label: 'Ver el proceso' },
+    points: ['Código único por cliente y animal', 'Peso en pie, en caliente y rendimiento en canal', 'Despacho refrigerado con guía, precinto y SINIGAN'],
+    cta: { href: '#contacto', label: 'Programar un beneficio' },
   },
   {
     n: '02',
-    audience: 'Carnicerías, supermercados y distribuidores',
+    audience: 'Después del beneficio',
     title: 'Desposte de res y cerdo',
     image: empaque,
     alt: 'Cortes de res empacados al vacío y etiquetados en la sala de desposte',
@@ -31,7 +31,7 @@ const lines = [
   <div class="container">
     <header class="section-head">
       <p class="eyebrow" data-reveal>Servicios</p>
-      <h2 class="h2" data-split>Dos servicios, <em>una sola cadena de frío.</em></h2>
+      <h2 class="h2" data-split>Del beneficio al corte, <em>sin salir de la planta.</em></h2>
     </header>
 
     <div class="rows">
@@ -108,10 +108,11 @@ const lines = [
 
   .row__title {
     font-family: var(--font-display);
+    text-transform: uppercase;
     font-weight: 400;
     font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     margin-bottom: var(--space-2);
   }
 

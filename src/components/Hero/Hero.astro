@@ -7,12 +7,12 @@ import Icon from '../Icon/Icon.astro';
 import { business } from '../../data/business';
 import { coverageStats } from '../../data/coverage';
 
-const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
+const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero programar el beneficio de mi ganado.')}`;
 const facts = [
   { label: 'INVIMA', value: business.invimaCode },
-  { label: 'Especies', value: 'Res y cerdo' },
-  { label: 'Frío', value: '0–4 °C' },
-  { label: 'Cobertura', value: `${coverageStats.departments} departamentos` },
+  { label: 'Inspección', value: 'Ante y post mortem' },
+  { label: 'Cuarto frío', value: '0–4 °C' },
+  { label: 'Despacho', value: `${coverageStats.departments} departamentos` },
 ];
 ---
 
@@ -36,17 +36,17 @@ const facts = [
   </div>
 
   <div class="container hero__content">
-    <p class="eyebrow" data-reveal data-reveal-delay="0.1">Tauramena, Casanare · Desde la Orinoquia</p>
-    <h1 class="hero__title" data-split="load">Beneficio y desposte, <em>del animal al corte.</em></h1>
+    <p class="eyebrow" data-reveal data-reveal-delay="0.1">Planta de beneficio · Tauramena, Casanare</p>
+    <h1 class="hero__title" data-split="load">Beneficio bovino <em>con respaldo INVIMA.</em></h1>
     <div class="hero__foot">
       <p class="hero__lead" data-reveal data-reveal-delay="0.6">
-        Planta de beneficio bovino y sala de desposte de res y cerdo, autorizada por el INVIMA.
+        Su ganado entra con guía SINIGAN y sale en canal refrigerada, inspeccionada y lista para vender. También despostamos res y cerdo.
       </p>
       <div class="hero__actions" data-reveal data-reveal-delay="0.75">
         <a href={waUrl} class="btn btn--primary" target="_blank" rel="noopener">
-          Cotizar por WhatsApp <span class="btn__icon"><Icon name="arrow-right" /></span>
+          Programar beneficio <span class="btn__icon"><Icon name="arrow-right" /></span>
         </a>
-        <a href="#servicios" class="btn btn--ghost-dark btn--plain">Ver servicios</a>
+        <a href="#beneficio" class="btn btn--ghost-dark btn--plain">Ver el proceso</a>
       </div>
     </div>
   </div>
@@ -125,7 +125,7 @@ const facts = [
   .hero__title {
     font-size: var(--text-5xl);
     line-height: 0.95;
-    max-width: 14ch;
+    max-width: 12ch;
     margin-bottom: var(--space-8);
   }
 
