@@ -1,5 +1,7 @@
 ---
 // /desposte - Sala de desposte mixto (bovino y porcino), INVIMA 266BDM.
+// Versión concisa para personas; el detalle completo se publica para
+// buscadores y agentes en /llms.txt y /empresa.json.
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Traceability from '../components/Traceability/Traceability.astro';
@@ -7,19 +9,27 @@ import FAQ from '../components/FAQ/FAQ.astro';
 import Icon from '../components/Icon/Icon.astro';
 import empaqueVacio from '../assets/images/desposte/empaque-al-vacio.jpg';
 import { business, bovineCuts, desposteServices, SITE_URL } from '../data/business';
-import {
-  desposteProcess,
-  packagingTypes,
-  labelFields,
-  clientDocuments,
-  desposteAudience,
-  desposteFaq,
-} from '../data/desposte';
+import { desposteProcess, packagingTypes, clientDocuments, desposteFaq } from '../data/desposte';
 
 const pageUrl = `${SITE_URL}/desposte`;
 const whatsappUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(
   'Hola, quiero información sobre el servicio de desposte de Frigorinoquia.',
 )}`;
+
+// Preguntas visibles en la página (las mismas van al FAQPage de schema.org).
+const faq = [0, 1, 5, 6].map((i) => desposteFaq[i]);
+
+const serviceIcons = ['knife', 'knife', 'package', 'package', 'package', 'tag', 'snowflake', 'truck'] as const;
+const shortServiceNames = [
+  'Desposte bovino',
+  'Desposte porcino',
+  'Empaque al vacío',
+  'Termoencogido',
+  'Granel en canastillas',
+  'Semielaborados',
+  'Refrigeración y congelación',
+  'Desposte por maquila',
+];
 
 const jsonLd = [
   {
@@ -55,7 +65,7 @@ const jsonLd = [
   {
     '@type': 'FAQPage',
     '@id': `${pageUrl}#preguntas`,
-    mainEntity: desposteFaq.map((f) => ({
+    mainEntity: faq.map((f) => ({
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -80,113 +90,60 @@ const jsonLd = [
   <!-- Encabezado -->
   <section class="dp-hero" aria-labelledby="dp-title">
     <div class="container dp-hero__grid">
-      <div class="dp-hero__text">
+      <div>
         <nav class="crumbs" aria-label="Ruta de navegación">
           <a href="/">Inicio</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Sala de desposte</span>
         </nav>
         <p class="eyebrow">INVIMA {business.invimaCode} · Desposte mixto</p>
-        <h1 id="dp-title" class="dp-hero__title">Sala de desposte bovino y porcino en Casanare</h1>
-        <p class="lead">
-          Convertimos canales de res y de cerdo en cortes listos para vender: despiece según su ficha técnica, empaque
-          al vacío o termoencogido y una etiqueta que permite rastrear cada producto hasta el animal de origen.
-        </p>
+        <h1 id="dp-title" class="dp-hero__title">Sala de desposte de res y cerdo</h1>
+        <p class="lead">Sus canales convertidas en cortes empacados, etiquetados y listos para vender.</p>
         <div class="dp-hero__actions">
           <a href={whatsappUrl} class="btn btn--primary" target="_blank" rel="noopener">
-            <Icon name="whatsapp" /> Cotizar desposte por WhatsApp
+            <Icon name="whatsapp" /> Cotizar desposte
           </a>
           <a href="#cortes" class="btn btn--ghost">Ver cortes</a>
         </div>
       </div>
-      <div class="dp-hero__media">
-        <Image
-          src={empaqueVacio}
-          alt="Carne de res empacada al vacío con etiqueta de lote de desposte Frigorinoquia"
-          widths={[360, 540, 720]}
-          sizes="(max-width: 899px) 90vw, 460px"
-          format="webp"
-          quality={75}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
+      <Image
+        src={empaqueVacio}
+        alt="Carne de res empacada al vacío con etiqueta de lote de desposte Frigorinoquia"
+        widths={[360, 540, 720]}
+        sizes="(max-width: 899px) 90vw, 460px"
+        format="webp"
+        quality={75}
+        loading="eager"
+        fetchpriority="high"
+        class="dp-hero__img"
+      />
     </div>
 
     <dl class="container dp-facts">
       <div><dt>Código INVIMA</dt><dd>{business.invimaCode}</dd></div>
-      <div><dt>Especies</dt><dd>Bovino y porcino</dd></div>
-      <div><dt>Refrigeración</dt><dd>0 °C a 4 °C</dd></div>
-      <div><dt>Congelación</dt><dd>−18 °C</dd></div>
+      <div><dt>Especies</dt><dd>Res y cerdo</dd></div>
+      <div><dt>Refrigerado</dt><dd>0 °C a 4 °C</dd></div>
+      <div><dt>Congelado</dt><dd>−18 °C</dd></div>
     </dl>
   </section>
 
-  <!-- Qué es + para quién -->
-  <section class="section" aria-labelledby="dp-que-es">
-    <div class="container dp-split">
-      <div class="dp-prose reveal">
-        <p class="eyebrow">El servicio</p>
-        <h2 id="dp-que-es" class="h2">¿Qué es el desposte?</h2>
-        <p>
-          El <strong>desposte</strong> es dividir una canal en sus cortes comerciales: lomo, cadera, costilla, murillo y
-          las demás piezas que llegan a la carnicería, al supermercado o a la cocina. En Colombia debe hacerse en una sala
-          autorizada por el INVIMA bajo el <strong>Decreto 1500 de 2007</strong>, con control de temperatura, inspección
-          y registros que permitan conocer el origen del producto.
-        </p>
-        <p>
-          Nuestra sala es <strong>mixta</strong>: está autorizada para despostar <strong>bovinos y porcinos</strong>.
-          Como también somos planta de beneficio, nos encargamos de todo el recorrido, del animal en pie al corte
-          empacado, sin que el producto salga de la cadena de frío.
-        </p>
-      </div>
-      <aside class="card dp-audience reveal" aria-labelledby="dp-audience-title">
-        <h3 id="dp-audience-title">¿Para quién es?</h3>
-        <ul class="check-list">
-          {desposteAudience.map((a) => <li>{a}</li>)}
-        </ul>
-      </aside>
-    </div>
-  </section>
-
   <!-- Servicios -->
-  <section class="section section--surface" aria-labelledby="dp-servicios">
+  <section class="section" aria-labelledby="dp-servicios">
     <div class="container">
       <header class="section-head reveal">
-        <p class="eyebrow">Qué incluye</p>
-        <h2 id="dp-servicios" class="h2">Servicios de la sala de desposte</h2>
+        <p class="eyebrow">Qué hacemos</p>
+        <h2 id="dp-servicios" class="h2">Servicios de la sala</h2>
       </header>
-      <ul class="dp-services">
+      <ul class="dp-services reveal">
         {
-          desposteServices.map((s) => (
-            <li class="reveal">
-              <h3>{s.name}</h3>
-              <p>{s.description}</p>
+          shortServiceNames.map((name, i) => (
+            <li>
+              <span class="icon-badge"><Icon name={serviceIcons[i]} /></span>
+              {name}
             </li>
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <!-- Proceso -->
-  <section class="section" aria-labelledby="dp-proceso">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">Proceso</p>
-        <h2 id="dp-proceso" class="h2">Así despostamos</h2>
-        <p class="lead">Ocho pasos, todos registrados en el sistema y vinculados al mismo lote.</p>
-      </header>
-      <ol class="dp-process">
-        {
-          desposteProcess.map((p, i) => (
-            <li class="reveal">
-              <span class="dp-process__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.title}</h3>
-              <p>{p.detail}</p>
-            </li>
-          ))
-        }
-      </ol>
     </div>
   </section>
 
@@ -195,20 +152,15 @@ const jsonLd = [
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Empaque</p>
-        <h2 id="dp-empaques" class="h2">Al vacío, termoencogido o a granel</h2>
-        <p class="lead">Elegimos el empaque según el producto y el lugar donde se va a vender.</p>
+        <h2 id="dp-empaques" class="h2">Un empaque para cada canal de venta</h2>
       </header>
       <div class="dp-packs">
         {
           packagingTypes.map((p) => (
             <article class="card dp-pack reveal">
-              <span class="icon-badge"><Icon name="package" /></span>
               <h3>{p.name}</h3>
               <p class="dp-pack__summary">{p.summary}</p>
-              <p>{p.detail}</p>
-              <p class="dp-pack__ideal">
-                <strong>Ideal para:</strong> {p.idealFor}
-              </p>
+              <p class="dp-pack__ideal">{p.idealFor}</p>
             </article>
           ))
         }
@@ -222,10 +174,7 @@ const jsonLd = [
       <header class="section-head reveal">
         <p class="eyebrow">Ficha técnica</p>
         <h2 id="dp-cortes" class="h2">Cortes de res</h2>
-        <p class="lead">
-          Catálogo de referencia. Cada cliente elige sus cortes, unidades por animal y tipo de empaque. Los cortes de
-          cerdo se definen igual, según la ficha técnica de cada cliente.
-        </p>
+        <p class="lead">Usted elige cortes y empaque. Los cortes de cerdo se definen igual, por ficha técnica.</p>
       </header>
       <div class="dp-cuts card reveal">
         {
@@ -242,39 +191,25 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- Etiqueta y documentos -->
-  <section class="section section--surface" aria-labelledby="dp-etiqueta">
+  <!-- Proceso y documentos -->
+  <section class="section section--surface" aria-labelledby="dp-proceso">
     <div class="container dp-split">
       <div class="reveal">
-        <p class="eyebrow">Etiqueta</p>
-        <h2 id="dp-etiqueta" class="h2">Lo que dice cada etiqueta</h2>
-        <p class="lead">
-          La etiqueta se imprime en el momento del pesaje. Con ella, usted o su cliente pueden rastrear el producto hasta
-          el animal de origen.
-        </p>
-        <dl class="dp-label card">
-          {
-            labelFields.map((f) => (
-              <div>
-                <dt>{f.field}</dt>
-                <dd>{f.example}</dd>
-              </div>
-            ))
-          }
-        </dl>
+        <p class="eyebrow">Proceso</p>
+        <h2 id="dp-proceso" class="h2">Ocho pasos, un solo lote</h2>
+        <ol class="dp-process">
+          {desposteProcess.map((p) => <li>{p.title}</li>)}
+        </ol>
       </div>
       <div class="reveal">
         <p class="eyebrow">Documentos</p>
-        <h2 class="h2">Lo que recibe en cada despacho</h2>
+        <h2 class="h2">Cada despacho incluye</h2>
         <ul class="dp-docs">
           {
             clientDocuments.map((d) => (
               <li>
                 <span class="icon-badge"><Icon name="file" /></span>
-                <div>
-                  <h3>{d.name}</h3>
-                  <p>{d.detail}</p>
-                </div>
+                {d.name}
               </li>
             ))
           }
@@ -284,19 +219,16 @@ const jsonLd = [
   </section>
 
   <Traceability
-    title="Trazabilidad de cada corte"
-    intro="Cada corte pertenece a un lote de desposte con código único, ligado a las canales y a los animales de origen. Así respondemos en minutos cualquier consulta sobre un producto."
+    title="Cada corte, rastreable"
+    intro="La etiqueta lleva corte, lote, fechas, peso y cliente. Con ella llegamos hasta el animal de origen."
   />
 
-  <FAQ id="preguntas" title="Preguntas sobre el desposte" items={desposteFaq} />
+  <FAQ id="preguntas" title="Preguntas sobre el desposte" items={faq} />
 
   <!-- Cierre -->
-  <section class="section section--dark on-dark dp-cta">
+  <section class="section on-dark dp-cta">
     <div class="container dp-cta__inner reveal">
-      <div>
-        <h2 class="h2">Cotice su desposte</h2>
-        <p class="lead">Envíenos el volumen aproximado, los cortes y el tipo de empaque que necesita.</p>
-      </div>
+      <h2 class="h2">Cotice su desposte</h2>
       <div class="dp-cta__actions">
         <a href={whatsappUrl} class="btn btn--primary" target="_blank" rel="noopener">
           <Icon name="whatsapp" /> Cotizar por WhatsApp
@@ -318,7 +250,7 @@ const jsonLd = [
     grid-template-columns: 1.3fr 1fr;
     gap: var(--space-9);
     align-items: center;
-    padding-block: var(--space-8) var(--space-9);
+    padding-block: var(--space-8);
   }
 
   .crumbs {
@@ -336,7 +268,7 @@ const jsonLd = [
   .dp-hero__title {
     font-size: var(--text-5xl);
     line-height: 1.1;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-4);
   }
 
   .dp-hero__actions {
@@ -346,10 +278,10 @@ const jsonLd = [
     margin-top: var(--space-6);
   }
 
-  .dp-hero__media :global(img) {
+  .dp-hero :global(.dp-hero__img) {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
@@ -382,107 +314,22 @@ const jsonLd = [
     color: var(--navy-700);
   }
 
-  .dp-split {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: var(--space-9);
-    align-items: start;
-  }
-
-  .dp-prose p:not(.eyebrow) {
-    color: var(--text-muted);
-    font-size: var(--text-lg);
-    max-width: 65ch;
-  }
-
-  .dp-prose p + p {
-    margin-top: var(--space-4);
-  }
-
-  .dp-prose strong {
-    color: var(--text);
-  }
-
-  .dp-audience {
-    padding: var(--space-6);
-  }
-
-  .dp-audience h3 {
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-4);
-  }
-
-  .dp-audience .check-list li {
-    font-size: var(--text-base);
-  }
-
   .dp-services {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--canvas);
-    overflow: hidden;
+    gap: var(--space-4);
   }
 
   .dp-services li {
-    padding: var(--space-5);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .dp-services li:nth-child(4n) {
-    border-right: 0;
-  }
-
-  .dp-services li:nth-last-child(-n + 4) {
-    border-bottom: 0;
-  }
-
-  .dp-services h3 {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    margin-bottom: var(--space-2);
-  }
-
-  .dp-services p {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-
-  .dp-process {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-7) var(--space-5);
-  }
-
-  .dp-process li {
-    border-top: 2px solid var(--navy-700);
-    padding-top: var(--space-4);
-  }
-
-  .dp-process__num {
-    display: block;
-    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     font-weight: 600;
-    color: var(--navy-700);
-    margin-bottom: var(--space-2);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .dp-process h3 {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    margin-bottom: var(--space-2);
-  }
-
-  .dp-process p {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.3;
   }
 
   .dp-packs {
@@ -494,23 +341,15 @@ const jsonLd = [
   .dp-pack {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding: var(--space-5);
   }
 
   .dp-pack h3 {
     font-size: var(--text-lg);
-    margin-top: var(--space-2);
   }
 
-  .dp-pack p {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-
-  .dp-pack .dp-pack__summary {
-    margin-top: calc(var(--space-2) * -1);
+  .dp-pack__summary {
     font-weight: 500;
     color: var(--navy-700);
   }
@@ -519,10 +358,9 @@ const jsonLd = [
     margin-top: auto;
     padding-top: var(--space-3);
     border-top: 1px solid var(--border);
-  }
-
-  .dp-pack__ideal strong {
-    color: var(--text);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
   }
 
   .dp-cuts {
@@ -561,59 +399,62 @@ const jsonLd = [
     border-bottom: 0;
   }
 
-  .dp-label {
-    margin-top: var(--space-6);
-    overflow: hidden;
-  }
-
-  .dp-label div {
+  .dp-split {
     display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: var(--space-4);
-    padding: var(--space-3) var(--space-5);
-    border-top: 1px solid var(--border);
-    font-size: var(--text-sm);
-    line-height: 1.5;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-9);
+    align-items: start;
   }
 
-  .dp-label div:first-child {
-    border-top: 0;
+  .dp-process {
+    list-style: none;
+    counter-reset: paso;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-5);
   }
 
-  .dp-label dt {
-    color: var(--text-subtle);
-  }
-
-  .dp-label dd {
+  .dp-process li {
+    counter-increment: paso;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
     font-weight: 500;
+  }
+
+  .dp-process li::before {
+    content: counter(paso);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--navy-700);
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+    font-weight: 600;
   }
 
   .dp-docs {
     list-style: none;
     display: grid;
-    gap: var(--space-5);
-    margin-top: var(--space-6);
+    gap: var(--space-3);
+    margin-top: var(--space-5);
   }
 
   .dp-docs li {
     display: flex;
-    gap: var(--space-4);
-  }
-
-  .dp-docs h3 {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    margin-bottom: var(--space-1);
-  }
-
-  .dp-docs p {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    line-height: 1.5;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 500;
   }
 
   .dp-cta {
     background: var(--navy-800);
+    color: var(--on-dark);
   }
 
   .dp-cta__inner {
@@ -621,10 +462,10 @@ const jsonLd = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
-  .dp-cta .lead {
+  .dp-cta .h2 {
     margin: 0;
   }
 
@@ -636,26 +477,9 @@ const jsonLd = [
 
   @media (max-width: 1023px) {
     .dp-services,
-    .dp-process,
     .dp-packs,
     .dp-cuts {
       grid-template-columns: repeat(2, 1fr);
-    }
-
-    .dp-services li:nth-child(4n) {
-      border-right: 1px solid var(--border);
-    }
-
-    .dp-services li:nth-child(2n) {
-      border-right: 0;
-    }
-
-    .dp-services li:nth-last-child(-n + 4) {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dp-services li:nth-last-child(-n + 2) {
-      border-bottom: 0;
     }
 
     .dp-cuts__col + .dp-cuts__col {
@@ -682,8 +506,9 @@ const jsonLd = [
       gap: var(--space-6);
     }
 
-    .dp-hero__media {
-      max-width: 420px;
+    .dp-hero :global(.dp-hero__img) {
+      aspect-ratio: 4 / 3;
+      max-width: 520px;
     }
 
     .dp-facts {
@@ -702,7 +527,7 @@ const jsonLd = [
 
   @media (max-width: 599px) {
     .dp-hero__grid {
-      padding-block: var(--space-6) var(--space-7);
+      padding-block: var(--space-6);
     }
 
     .dp-hero__actions .btn,
@@ -710,24 +535,35 @@ const jsonLd = [
       width: 100%;
     }
 
-    .dp-hero__media :global(img) {
-      aspect-ratio: 4 / 3;
+    .dp-facts dd {
+      font-size: var(--text-base);
     }
 
-    .dp-services,
-    .dp-process,
     .dp-packs,
-    .dp-cuts {
+    .dp-cuts,
+    .dp-process {
       grid-template-columns: 1fr;
     }
 
-    .dp-services li,
-    .dp-services li:nth-child(4n) {
-      border-right: 0;
-      border-bottom: 1px solid var(--border);
+    .dp-services {
+      gap: var(--space-2);
     }
 
-    .dp-services li:last-child {
+    .dp-services li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      font-size: var(--text-sm);
+    }
+
+    .dp-cuts ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-4);
+    }
+
+    .dp-cuts li:nth-last-child(2):nth-child(odd) {
       border-bottom: 0;
     }
 
@@ -737,23 +573,6 @@ const jsonLd = [
 
     .dp-cuts__col:nth-child(n + 2) {
       border-top: 1px solid var(--border);
-    }
-
-    .dp-label div {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-
-    .dp-prose p:not(.eyebrow) {
-      font-size: var(--text-base);
-    }
-
-    .dp-facts dd {
-      font-size: var(--text-base);
-    }
-
-    .dp-audience {
-      padding: var(--space-5);
     }
   }
 </style>

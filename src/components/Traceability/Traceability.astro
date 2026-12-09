@@ -1,9 +1,7 @@
 ---
 // Traceability.astro - Cadena de trazabilidad del animal al corte.
-// Se usa en la portada y en /desposte.
-import Icon from '../Icon/Icon.astro';
-import { traceabilityChain } from '../../data/business';
-
+// Se usa en la portada y en /desposte. El detalle largo vive en
+// src/data/business.ts (traceabilityChain) y se publica en /llms.txt.
 interface Props {
   title?: string;
   intro?: string;
@@ -11,28 +9,30 @@ interface Props {
 
 const {
   title = 'Trazabilidad del animal al corte',
-  intro = 'Cada canal, cada corte y cada canastilla que sale de Frigorinoquia se puede rastrear hasta el animal de origen. Los datos se registran en la fuente, en tiempo real, sin anotaciones a mano.',
+  intro = 'Cada corte se rastrea hasta el animal de origen. Los datos se registran en la fuente, sin anotaciones a mano.',
 } = Astro.props;
 
-const proofs = [
-  { icon: 'scale', title: 'Báscula conectada', text: 'El peso se lee de la báscula electrónica; nadie lo digita.' },
-  { icon: 'tag', title: 'Etiqueta al instante', text: 'Cada corte o canastilla sale con lote, fechas, cliente y conservación.' },
-  { icon: 'file', title: 'Documentos en cada despacho', text: 'Guía de transporte, certificado de rendimiento y de calidad.' },
-  { icon: 'route', title: 'Respuesta inmediata', text: 'Ante un reclamo sabemos de qué animal y de qué lote viene el producto.' },
-] as const;
+const chain = [
+  { step: 'Animal', detail: 'Guía SINIGAN y peso en pie' },
+  { step: 'Canal', detail: 'Peso en caliente e inspección' },
+  { step: 'Lote', detail: 'Código único de desposte' },
+  { step: 'Corte', detail: 'Pesado en báscula y etiquetado' },
+  { step: 'Despacho', detail: 'Guía, precinto y temperatura' },
+  { step: 'Cliente', detail: 'Certificados de rendimiento y calidad' },
+];
 ---
 
 <section id="trazabilidad" class="section section--dark on-dark" aria-labelledby="trace-title">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow">Nuestra mayor garantía</p>
+      <p class="eyebrow">Nuestra garantía</p>
       <h2 class="h2" id="trace-title">{title}</h2>
       <p class="lead">{intro}</p>
     </header>
 
     <ol class="chain reveal">
       {
-        traceabilityChain.map((item, i) => (
+        chain.map((item, i) => (
           <li class="chain__step">
             <span class="chain__num" aria-hidden="true">{i + 1}</span>
             <div>
@@ -43,20 +43,6 @@ const proofs = [
         ))
       }
     </ol>
-
-    <ul class="proofs">
-      {
-        proofs.map((p) => (
-          <li class="reveal">
-            <span class="proofs__icon"><Icon name={p.icon} /></span>
-            <div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>
 
@@ -99,61 +85,18 @@ const proofs = [
     font-weight: 600;
     font-size: var(--text-sm);
     position: relative;
+    flex-shrink: 0;
   }
 
   .chain__title {
     font-size: var(--text-lg);
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
   }
 
   .chain__step p {
     font-size: var(--text-sm);
     line-height: 1.5;
     color: var(--on-dark-muted);
-  }
-
-  .proofs {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-4);
-    margin-top: var(--space-9);
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--border-dark);
-  }
-
-  .proofs li {
-    display: flex;
-    gap: var(--space-4);
-  }
-
-  .proofs__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: var(--radius-sm);
-    background: rgba(248, 159, 14, 0.12);
-    color: var(--amber-500);
-  }
-
-  .proofs__icon :global(svg) {
-    width: 22px;
-    height: 22px;
-  }
-
-  .proofs h3 {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    margin-bottom: var(--space-1);
-  }
-
-  .proofs p {
-    font-size: var(--text-sm);
-    color: var(--on-dark-muted);
-    line-height: 1.5;
   }
 
   @media (max-width: 1023px) {
@@ -165,14 +108,9 @@ const proofs = [
     .chain::before {
       display: none;
     }
-
-    .proofs {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-6);
-    }
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 599px) {
     .chain {
       grid-template-columns: 1fr;
       gap: 0;
@@ -180,7 +118,8 @@ const proofs = [
 
     .chain__step {
       flex-direction: row;
-      padding-bottom: var(--space-5);
+      align-items: center;
+      padding-bottom: var(--space-4);
     }
 
     .chain__step:not(:last-child)::after {
@@ -191,15 +130,6 @@ const proofs = [
       bottom: 0;
       width: 1px;
       background: var(--border-dark);
-    }
-
-    .chain__num {
-      flex-shrink: 0;
-    }
-
-    .proofs {
-      grid-template-columns: 1fr;
-      margin-top: var(--space-6);
     }
   }
 </style>

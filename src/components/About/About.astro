@@ -1,105 +1,117 @@
 ---
-// About.astro - Quiénes somos y respaldo normativo (antes About + Compliance).
-import Icon from '../Icon/Icon.astro';
+// About.astro - Quiénes somos, autorización INVIMA y cobertura.
 import { business } from '../../data/business';
+import { coverageCities, coverageStats } from '../../data/coverage';
 
 const credential = [
-  { label: 'Autorización', value: 'Planta de beneficio bovino y sala de desposte mixto (bovino y porcino)' },
-  { label: 'Norma', value: 'Decreto 1500 de 2007 y resoluciones complementarias' },
-  { label: 'Razón social', value: business.legalName },
-  { label: 'NIT', value: business.taxId },
-  { label: 'Ubicación', value: `${business.address.locality}, ${business.address.region}` },
+  { label: 'Autorización', value: 'Beneficio bovino y desposte mixto (res y cerdo)' },
+  { label: 'Norma', value: 'Decreto 1500 de 2007' },
+  { label: 'NIT', value: `${business.taxId} · ${business.legalName}` },
 ];
 
-const commitments = [
-  {
-    icon: 'shield',
-    title: 'Inocuidad',
-    text: 'Procesos documentados de sanidad e higiene en beneficio, desposte, empaque y almacenamiento.',
-  },
-  {
-    icon: 'fence',
-    title: 'Bienestar animal',
-    text: 'Corrales de reposo, manejo sin estrés y examen ante mortem antes del beneficio.',
-  },
-  {
-    icon: 'clipboard',
-    title: 'Inspección oficial',
-    text: 'Inspección sanitaria ante y post mortem bajo el sistema oficial de inspección del INVIMA.',
-  },
-  {
-    icon: 'snowflake',
-    title: 'Cadena de frío',
-    text: 'Refrigeración entre 0 °C y 4 °C, congelación a −18 °C y temperatura registrada en cada despacho.',
-  },
-] as const;
+// Departamentos ordenados por número de clientes.
+const departments = [...new Set(coverageCities.map((c) => c.department))].sort(
+  (a, b) =>
+    coverageCities.filter((c) => c.department === b).reduce((s, c) => s + c.customers, 0) -
+    coverageCities.filter((c) => c.department === a).reduce((s, c) => s + c.customers, 0),
+);
 ---
 
-<section id="nosotros" class="section section--surface">
-  <div class="container">
-    <div class="about">
-      <div class="about__text reveal">
-        <p class="eyebrow">Nosotros</p>
-        <h2 class="h2">Una planta del Casanare, autorizada para vender en todo el país</h2>
-        <p>
-          Frigorinoquia es una planta de beneficio bovino y sala de desposte mixto ubicada en la vereda Aceite Alto de
-          Tauramena. Prestamos servicio a ganaderos, comercializadores, carnicerías, supermercados y distribuidores que
-          necesitan carne con respaldo sanitario y documentos en regla.
-        </p>
-        <p>
-          Nuestra autorización del INVIMA nos permite comercializar a nivel nacional. Cada animal y cada corte queda
-          registrado, de modo que usted sabe siempre qué recibe, de dónde viene y en qué condiciones se conservó.
-        </p>
-      </div>
+<section id="nosotros" class="section">
+  <div class="container about">
+    <div class="reveal">
+      <p class="eyebrow">Nosotros</p>
+      <h2 class="h2">Planta autorizada para vender en todo el país</h2>
+      <p class="about__lead">
+        Desde Tauramena atendemos a ganaderos, carnicerías, supermercados y distribuidores que necesitan carne con
+        respaldo sanitario y documentos en regla.
+      </p>
 
-      <aside id="normativa" class="cred card reveal" aria-labelledby="cred-title">
-        <div class="cred__head">
-          <p id="cred-title" class="cred__label">Código de autorización INVIMA</p>
-          <p class="cred__code">{business.invimaCode}</p>
+      <dl id="cobertura" class="stats">
+        <div>
+          <dt>Clientes activos</dt>
+          <dd>{coverageStats.customers}</dd>
         </div>
-        <dl class="cred__list">
-          {
-            credential.map((c) => (
-              <div>
-                <dt>{c.label}</dt>
-                <dd>{c.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </aside>
+        <div>
+          <dt>Municipios</dt>
+          <dd>{coverageStats.cities}</dd>
+        </div>
+        <div>
+          <dt>Departamentos</dt>
+          <dd>{coverageStats.departments}</dd>
+        </div>
+      </dl>
+      <p class="about__depts">{departments.join(' · ')}</p>
     </div>
 
-    <ul class="commitments">
-      {
-        commitments.map((c) => (
-          <li class="card reveal">
-            <span class="icon-badge"><Icon name={c.icon} /></span>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <aside id="normativa" class="cred card reveal" aria-labelledby="cred-title">
+      <div class="cred__head">
+        <p id="cred-title" class="cred__label">Código INVIMA</p>
+        <p class="cred__code">{business.invimaCode}</p>
+      </div>
+      <dl class="cred__list">
+        {
+          credential.map((c) => (
+            <div>
+              <dt>{c.label}</dt>
+              <dd>{c.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
   </div>
 </section>
 
 <style>
   .about {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: var(--space-9);
-    align-items: start;
+    align-items: center;
   }
 
-  .about__text p:not(.eyebrow) {
+  .about__lead {
     color: var(--text-muted);
     font-size: var(--text-lg);
-    max-width: 62ch;
+    max-width: 55ch;
+    margin-bottom: var(--space-6);
   }
 
-  .about__text p + p {
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .stats div {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .stats div + div {
+    border-left: 1px solid var(--border);
+  }
+
+  .stats dt {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .stats dd {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    color: var(--navy-700);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about__depts {
     margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.6;
   }
 
   .cred {
@@ -107,7 +119,7 @@ const commitments = [
   }
 
   .cred__head {
-    padding: var(--space-5) var(--space-6);
+    padding: var(--space-6);
     background: var(--navy-950);
     color: var(--on-dark);
   }
@@ -119,16 +131,16 @@ const commitments = [
 
   .cred__code {
     font-family: var(--font-display);
-    font-size: var(--text-4xl);
+    font-size: var(--text-5xl);
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--amber-500);
-    line-height: 1.2;
+    line-height: 1.1;
   }
 
   .cred__list div {
     display: grid;
-    grid-template-columns: 112px 1fr;
+    grid-template-columns: 104px 1fr;
     gap: var(--space-4);
     padding: var(--space-3) var(--space-6);
     border-top: 1px solid var(--border);
@@ -148,59 +160,34 @@ const commitments = [
     font-weight: 500;
   }
 
-  .commitments {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-4);
-    margin-top: var(--space-8);
-  }
-
-  .commitments li {
-    padding: var(--space-5);
-  }
-
-  .commitments h3 {
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    margin: var(--space-4) 0 var(--space-2);
-  }
-
-  .commitments p {
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-
   @media (max-width: 1023px) {
     .about {
       grid-template-columns: 1fr;
-      gap: var(--space-6);
-    }
-
-    .commitments {
-      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-7);
     }
   }
 
   @media (max-width: 599px) {
-    .commitments {
-      grid-template-columns: 1fr;
-      margin-top: var(--space-6);
+    .about__lead {
+      font-size: var(--text-base);
+    }
+
+    .stats div {
+      padding: var(--space-3);
+    }
+
+    .stats dd {
+      font-size: var(--text-2xl);
+    }
+
+    .cred__head,
+    .cred__list div {
+      padding-inline: var(--space-5);
     }
 
     .cred__list div {
       grid-template-columns: 1fr;
       gap: 0;
-      padding-inline: var(--space-5);
-    }
-
-    .cred__head {
-      padding-inline: var(--space-5);
-    }
-
-    .about__text p:not(.eyebrow) {
-      font-size: var(--text-base);
     }
   }
 </style>

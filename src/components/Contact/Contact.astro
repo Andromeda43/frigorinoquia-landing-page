@@ -5,8 +5,6 @@ import Icon from '../Icon/Icon.astro';
 import { business } from '../../data/business';
 
 const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quiero cotizar un servicio con Frigorinoquia.')}`;
-const a = business.address;
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Frigorinoquia Tauramena Casanare')}`;
 ---
 
 <section id="contacto" class="section section--surface">
@@ -15,7 +13,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
       <p class="eyebrow">Contacto</p>
       <h2 class="h2">Solicite una cotización</h2>
       <p class="lead">
-        Cuéntenos qué necesita: beneficio, desposte, empaque o maquila. Le respondemos en horario hábil.
+        Le respondemos en horario hábil.
       </p>
 
       <a href={waUrl} class="btn btn--primary contact__wa" target="_blank" rel="noopener">
@@ -39,13 +37,6 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           <div>
             <span class="channels__label">Correo</span>
             <a href={`mailto:${business.email}`}>{business.email}</a>
-          </div>
-        </li>
-        <li>
-          <span class="icon-badge"><Icon name="map-pin" /></span>
-          <div>
-            <span class="channels__label">Planta</span>
-            <a href={mapsUrl} target="_blank" rel="noopener">{a.street}, {a.locality}, {a.region}</a>
           </div>
         </li>
       </ul>
@@ -87,35 +78,16 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
         </div>
       </div>
 
-      <div class="form__row">
-        <div class="field">
-          <label for="f-type">Usted es</label>
-          <select id="f-type" name="tipo_cliente">
-            <option>Ganadero o productor</option>
-            <option>Comercializador de ganado</option>
-            <option>Carnicería o supermercado</option>
-            <option>Distribuidor</option>
-            <option>Restaurante o institución</option>
-            <option>Otro</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-service">Servicio de interés</label>
-          <select id="f-service" name="servicio">
-            <option>Beneficio bovino</option>
-            <option>Desposte bovino</option>
-            <option>Desposte porcino</option>
-            <option>Empaque al vacío o termoencogido</option>
-            <option>Desposte por maquila</option>
-            <option>Otro</option>
-          </select>
-        </div>
-      </div>
-
       <div class="field">
-        <label for="f-email">Correo electrónico <span class="field__opt">(opcional)</span></label>
-        <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-err" />
-        <p class="field__error" id="f-email-err" hidden>Revise el correo; debe tener la forma nombre@dominio.com.</p>
+        <label for="f-service">Servicio de interés</label>
+        <select id="f-service" name="servicio">
+          <option>Beneficio bovino</option>
+          <option>Desposte bovino</option>
+          <option>Desposte porcino</option>
+          <option>Empaque al vacío o termoencogido</option>
+          <option>Desposte por maquila</option>
+          <option>Otro</option>
+        </select>
       </div>
 
       <div class="field">
@@ -127,14 +99,14 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           required
           aria-describedby="f-msg-hint f-msg-err"
         ></textarea>
-        <p class="field__hint" id="f-msg-hint">Cantidad aproximada de animales o canales, cortes y tipo de empaque.</p>
+        <p class="field__hint" id="f-msg-hint">Cantidad aproximada, cortes y empaque.</p>
         <p class="field__error" id="f-msg-err" hidden>Cuéntenos brevemente qué necesita.</p>
       </div>
 
       <div class="field field--check">
         <input id="f-consent" name="autoriza_datos" type="checkbox" value="Sí" required aria-describedby="f-consent-err" />
         <label for="f-consent">
-          Autorizo a {business.legalName} a usar mis datos solo para responder esta solicitud (Ley 1581 de 2012).
+          Autorizo el uso de mis datos para responder esta solicitud (Ley 1581 de 2012).
         </label>
         <p class="field__error" id="f-consent-err" hidden>Necesitamos su autorización para responderle.</p>
       </div>

@@ -18,34 +18,22 @@ interface Props {
 const generalFaq: Item[] = [
   {
     question: '¿Cuál es el horario de recepción de ganado?',
-    answer:
-      'De lunes a viernes de 7:00 a. m. a 5:00 p. m. Para los sábados, confirme el horario por WhatsApp. Le recomendamos agendar la recepción con anticipación.',
+    answer: 'Lunes a viernes de 7:00 a. m. a 5:00 p. m. Para sábados, confirme por WhatsApp.',
   },
   {
-    question: '¿Qué documentos debo presentar para el beneficio?',
-    answer:
-      'La guía sanitaria de movilización (SINIGAN) vigente, el documento de identidad del propietario y el comprobante de pago del servicio. Son requisitos de la normativa y la base de la trazabilidad.',
+    question: '¿Qué documentos necesito para el beneficio?',
+    answer: 'Guía de movilización (SINIGAN) vigente, documento del propietario y comprobante de pago del servicio.',
   },
   {
-    question: '¿Cuánto tarda el proceso de beneficio?',
-    answer:
-      'Entre 24 y 48 horas desde la recepción hasta el despacho, según el volumen. Las canales se refrigeran al menos 12 horas antes de despacharse para asegurar su calidad.',
-  },
-  {
-    question: '¿Ofrecen transporte de la carne?',
-    answer:
-      'No prestamos el transporte directamente, pero le recomendamos transportadores con vehículos refrigerados que cumplen la normativa sanitaria. El servicio se contrata aparte.',
-  },
-  {
-    question: '¿Qué autorización tiene la planta?',
-    answer: `Autorización sanitaria del INVIMA con el código ${business.invimaCode}, como planta de beneficio bovino y sala de desposte mixto (bovinos y porcinos), bajo el Decreto 1500 de 2007. Esto nos permite comercializar a nivel nacional.`,
+    question: '¿Cuánto tarda el proceso?',
+    answer: 'Entre 24 y 48 horas desde la recepción hasta el despacho, incluidas al menos 12 horas de refrigeración.',
   },
   {
     question: '¿Puedo llevar mis canales solo para despostar?',
-    answer:
-      'Sí. Prestamos desposte por maquila: usted entrega sus canales, acordamos la ficha técnica de cortes y le entregamos el producto empacado y etiquetado, con certificado de rendimiento del lote.',
+    answer: 'Sí. Con el desposte por maquila recibe sus cortes empacados, etiquetados y con certificado de rendimiento.',
   },
 ];
+
 
 const { id = 'preguntas', title = 'Preguntas frecuentes', items = generalFaq } = Astro.props;
 const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, tengo una pregunta sobre los servicios de Frigorinoquia.')}`;
@@ -56,7 +44,7 @@ const waUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hol
     <header class="faq__head reveal">
       <p class="eyebrow">Preguntas</p>
       <h2 class="h2">{title}</h2>
-      <p class="lead">¿No encuentra su respuesta? Escríbanos y le respondemos en horario hábil.</p>
+      <p class="lead">¿Otra duda? Escríbanos.</p>
       <a href={waUrl} class="btn btn--ghost" target="_blank" rel="noopener">
         <Icon name="whatsapp" /> Preguntar por WhatsApp
       </a>
