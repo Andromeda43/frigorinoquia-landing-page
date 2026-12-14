@@ -8,6 +8,17 @@ import Traceability from '../components/Traceability/Traceability.astro';
 import FAQ from '../components/FAQ/FAQ.astro';
 import Icon from '../components/Icon/Icon.astro';
 import empaqueVacio from '../assets/images/desposte/empaque-al-vacio.jpg';
+import desposteRiel from '../assets/images/desposte/desposte-riel.jpg';
+import deshueseMesa from '../assets/images/desposte/deshuese-mesa.jpg';
+import higienizacion from '../assets/images/desposte/higienizacion-canales.jpg';
+import basculaAerea from '../assets/images/desposte/bascula-aerea.jpg';
+
+const gallery = [
+  { src: deshueseMesa, caption: 'Deshuese en mesa', alt: 'Operarios con indumentaria sanitaria despostando cuartos de res sobre la mesa de corte' },
+  { src: higienizacion, caption: 'Higienización de canales', alt: 'Operario higienizando una canal bovina junto a la báscula aérea de la sala' },
+  { src: basculaAerea, caption: 'Pesaje en báscula aérea', alt: 'Equipo de la sala registrando el peso de una canal en la báscula aérea' },
+  { src: empaqueVacio, caption: 'Empaque al vacío y etiqueta', alt: 'Corte de res empacado al vacío con etiqueta de lote Frigorinoquia' },
+];
 import { business, bovineCuts, desposteServices, SITE_URL } from '../data/business';
 import { desposteProcess, packagingTypes, clientDocuments, desposteFaq } from '../data/desposte';
 
@@ -109,8 +120,8 @@ const jsonLd = [
       </div>
       <div class="dp-hero__media media-mask" data-img-reveal>
         <Image
-          src={empaqueVacio}
-          alt="Carne de res empacada al vacío con etiqueta de lote de desposte Frigorinoquia"
+          src={desposteRiel}
+          alt="Operarios con indumentaria sanitaria despostando cuartos de res colgados en el riel de la sala de desposte"
           widths={[400, 600, 800]}
           sizes="(max-width: 899px) 90vw, 480px"
           format="webp"
@@ -146,6 +157,33 @@ const jsonLd = [
           ))
         }
       </ol>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="section" aria-labelledby="dp-galeria">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow" data-reveal>La sala por dentro</p>
+        <h2 id="dp-galeria" class="h2" data-split>Personal, frío <em>y control en cada paso.</em></h2>
+      </header>
+      <ul class="dp-gallery">
+        {
+          gallery.map((g, i) => (
+            <li>
+              <figure>
+                <div class="dp-gallery__img media-mask" data-img-reveal>
+                  <Image src={g.src} alt={g.alt} widths={[360, 540, 720]} sizes="(max-width: 767px) 46vw, 300px" format="webp" quality={74} loading="lazy" />
+                </div>
+                <figcaption>
+                  <span class="mono">0{i + 1}</span>
+                  {g.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -309,6 +347,36 @@ const jsonLd = [
   .dp-facts dd {
     font-size: var(--text-lg);
     font-weight: 500;
+  }
+
+  .dp-gallery {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+
+  .dp-gallery li:nth-child(even) {
+    margin-top: var(--space-9);
+  }
+
+  .dp-gallery__img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .dp-gallery figcaption {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-top: var(--space-3);
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--border-strong);
+    font-weight: 500;
+  }
+
+  .dp-gallery figcaption .mono {
+    font-size: var(--text-xs);
+    color: var(--text-subtle);
   }
 
   .dp-services {
@@ -476,6 +544,17 @@ const jsonLd = [
     .dp-split {
       grid-template-columns: 1fr;
       gap: var(--space-9);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .dp-gallery {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+
+    .dp-gallery li:nth-child(even) {
+      margin-top: var(--space-7);
     }
   }
 
